@@ -39,6 +39,7 @@
 }
 /* the demo shots sit in a plain frame; the row shows one demo per screen line */
 @media (max-width: 359px) { .nav__bar { padding-inline: 6px; gap: 6px; } .nav:not(.is-open) .nav__actions .btn { padding-inline: var(--s-2); } }
+.panel:has(> a > .shot), .panel:has(> .shot) { min-height: 0; flex: 0 0 auto; }
 .shot { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); }
 </style>
 <script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
