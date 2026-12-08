@@ -1,6 +1,6 @@
 # Frontend Skills
 
-A curated shelf of agent skills for frontend and UI work — four SKILL.md-format skills, each one proven by a demo it actually built. The [showcase site](https://haojun-mah.github.io/frontend-skills/site/) presents all four; the demos are self-contained HTML files you can open directly.
+A curated shelf of agent skills for frontend and UI work — four SKILL.md-format skills, each one proven by a demo it actually built. The [showcase site](https://haojun-mah.github.io/frontend-skills/) presents all four; the demos are self-contained HTML files you can open directly.
 
 ## Why these four
 
