@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- Frontend Skills: the showcase for four curated UI agent skills.
+     data-type service (a curated shelf, not an app); palette white-signal-red, type schibsted, radius soft.
+     Photos: one Wikimedia Commons stand-in (CC BY 2.0, Shixart1985), credited in the footer. -->
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frontend Skills: four curated UI agent skills, each with a demo</title>
+<meta name="description" content="A curated shelf of agent skills for frontend and UI work, each one proven by a demo it built.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frontend Skills: four curated UI agent skills">
+<meta property="og:description" content="Each skill on this shelf built its own demo. Open the demos, then install what you like.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f2f2f2; --p-ink: #0a0a0a; --p-muted: #6b6b6b;
+  --p-accent: #d92b21; --p-accent-ink: #ffffff; --p-action: #d92b21; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
+  --p-inv-accent: #d92b21; --p-inv-accent-ink: #ffffff; --p-inv-action: #d92b21; --p-inv-action-ink: #ffffff;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+/* the demo shots sit in a plain frame; the row shows one demo per screen line */
+@media (max-width: 359px) { .nav__bar { padding-inline: 6px; gap: 6px; } .nav:not(.is-open) .nav__actions .btn { padding-inline: var(--s-2); } }
+.shot { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); }
+</style>
+<script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Frontend Skills</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#shelf">The shelf</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proof">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#install">Install a skill</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">4 agent skills for UI work, proven</h1>
+          <p class="t-lead">Four curated skills for frontend and design work. Each one built the demo it ships with, so you can judge the output before you install.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#shelf">See the shelf<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#proof">See the proof</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Skills</dt><dd>Four, curated</dd></div>
+            <div><dt>Demos</dt><dd>One per skill</dd></div>
+            <div><dt>Install</dt><dd>One command each</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual frame frame--photo span-6 start-7">
+          <img class="frame__img" src="img/hero-portrait.webp" width="800" height="1000" alt="A desk with a notebook, a pen and coffee, where the demos were built" fetchpriority="high" data-source="stand-in" data-subject="the desk the demos were built on">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="shelf" aria-labelledby="shelf-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="shelf-h">The shelf. <span class="muted">Four skills, each with the demo it built.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Skylark, by frontend-design</h3>
+            <p>Anthropic's taste skill: one distinctive visual direction per page, judged against the defaults a model falls into.</p>
+            <div class="panel"><a href="../demo/1-frontend-design-skylark.html" aria-label="Open the Skylark demo"><img class="frame__img shot" src="shots/demo-1.jpg" alt="Skylark, a dawn birdwatching alert page in a serif newsprint look" loading="lazy" data-source="shoot" data-subject="the Skylark demo"></a></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Ledger, by ui-ux-pro-max</h3>
+            <p>A searchable design system: palettes, typography scales and UI formulas it looks up, then applies without guessing.</p>
+            <div class="panel"><a href="../demo/2-ui-ux-pro-max-ledger.html" aria-label="Open the Ledger demo"><img class="frame__img shot" src="shots/demo-2.jpg" alt="Ledger, a billing dashboard built from the skill's palette and type data" loading="lazy" data-source="shoot" data-subject="the Ledger demo"></a></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Kolin, by design-taste-frontend</h3>
+          <p>A taste checker with 58 layout rules and a consistency runner that photographs the page at five widths and fails what drifts.</p>
+          <div class="panel"><a href="../demo/3-taste-kolin/index.html" aria-label="Open the Kolin demo"><img class="frame__img shot" src="shots/demo-3.jpg" alt="Kolin, an enamel kettle product page shot at 1440 by the consistency runner" loading="lazy" data-source="shoot" data-subject="the Kolin demo"></a></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>The audit, by hallmark</h3>
+          <p>A hard floor against generated-UI defaults, 110 gates deep, plus a lint runner. Its audit took one page from 47 failures to zero.</p>
+          <div class="panel"><a href="../demo/4-hallmark-before-after/index.html" aria-label="Open the before and after demo"><img class="frame__img shot" src="shots/demo-4.jpg" alt="One page before and after the Hallmark audit: gradient purple to clean editorial" loading="lazy" data-source="shoot" data-subject="the Hallmark before and after demo"></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="proof-h">The checks behind the page. <span class="muted">Every claim points at a file you can open.</span></h2></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="layout" tabindex="0"><span class="rows__name">The layout</span><p>Sections on the screen grid, one pair of split lines, the hero alone on the first screen.</p><span class="rows__value">58 rules</span></li>
+          <li data-peek-to="audit" tabindex="0"><span class="rows__name">The audit</span><p>The Hallmark lint walked this page's own source before it shipped.</p><span class="rows__value">0 fails</span></li>
+          <li data-peek-to="shots" tabindex="0"><span class="rows__name">The shots</span><p>The consistency runner photographed the page at 1440 and 390 and judged every crop.</p><span class="rows__value">2 widths</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="layout" src="shots/demo-3.jpg" alt="The consistency runner's shot of the Kolin demo at 1440" loading="lazy" data-source="shoot" data-subject="a consistency runner shot">
+          <img class="frame__img" data-peek-for="audit" src="shots/demo-4.jpg" alt="The Hallmark audit's before and after frames" loading="lazy" data-source="shoot" data-subject="the audit frames" hidden>
+          <img class="frame__img" data-peek-for="shots" src="shots/demo-1.jpg" alt="A runner shot of the Skylark demo" loading="lazy" data-source="shoot" data-subject="a runner shot" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="install-h">Install any of them. <span class="muted">One command, into .agents/skills or ~/.pi/agent/skills.</span></h2></div>
+      <div class="grid fill">
+        <div class="span-6">
+          <p class="t-label muted">From the registry</p>
+          <p>npx skills add anthropics/skills --skill frontend-design</p>
+          <p>npx skills add nextlevelbuilder/ui-ux-pro-max-skill</p>
+        </div>
+        <div class="span-6 start-7">
+          <p class="t-label muted">From their repos</p>
+          <p>npx skills add github.com/Leonxlnx/taste-skill --skill design-taste-frontend</p>
+          <p>npx skills add nutlope/hallmark</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top: var(--s-6)"><img class="frame__img shot" src="shots/demo-4.jpg" alt="The Hallmark audit before and after, the demo the audit command produced" loading="lazy" data-source="shoot" data-subject="the audit demo"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Pick a skill, run its demo</h2>
+        <p>Each install copies the skill into your agent's skills folder; nothing else changes.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#shelf">See the shelf<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Frontend Skills</a>
+          <p class="footer__lede">A curated shelf of agent skills for frontend and UI work, each proven by a demo.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Shelf</h3><ul><li><a href="#shelf">The four skills</a></li><li><a href="#proof">Proof</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demos</h3><ul><li><a href="../demo/1-frontend-design-skylark.html">Skylark</a></li><li><a href="../demo/2-ui-ux-pro-max-ledger.html">Ledger</a></li><li><a href="../demo/3-taste-kolin/index.html">Kolin</a></li><li><a href="../demo/4-hallmark-before-after/index.html">Hallmark audit</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Install</h3><ul><li><a href="#install">Commands</a></li><li><a href="https://github.com/haojun-mah/frontend-skills">Repository</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://github.com/haojun-mah/frontend-skills/issues">Open an issue</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Frontend Skills</span>
+        <a class="credits" href="img/credits.json">Photograph via Wikimedia Commons (CC BY 2.0, Shixart1985)</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
