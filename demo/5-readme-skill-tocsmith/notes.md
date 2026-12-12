@@ -57,10 +57,17 @@ exist (the CLI takes `--write`), and a depth argument that takes a bare number, 
 string. The five-steps rule also reshaped the quick start: `npm install -g .` was moved out of
 the block into an optional line below it so the block stays at two commands.
 
-**2. First screen contract.** The project lands by line 19: name in the hero as text, one
-sentence of pitch, one command at line 12, `## Quick start` at line 21 with its first command at
-line 26. The tech-pill row that the old template would have put in that space was cut, which is
-the budget rule doing its job: three badges instead of three badge rows plus icons.
+**2. First screen contract.** The project lands by line 20: `<h1 align="center">tocsmith</h1>` at
+line 1, the wave band with the tagline under it, one badge row at line 5, the pitch at line 7, the
+run command at line 10, and `## Quick start` at line 21 with its first command at line 25. The
+tech-pill row the old template would have put in that space was cut, which is the budget rule
+doing its job: three badges on one line instead of three badge rows plus icons.
+
+The first draft of this README had no H1 at all: the name lived only in the hero image's `text=`
+parameter. That is a real failure of the contract, not a formality, because an image-only title
+gives a screen reader, a search result and the contract itself nothing to measure. The fix is now
+in the skill's hero template: `<h1>` first, a 110px wave band under it, `desc=` for the tagline,
+and no `text=` at all, so the same sentence never renders twice.
 
 **2b. Two defects the render caught, and the rules they added.** The first screenshot was taken
 only because the contract says to check the first screen as a reader sees it, and it failed twice.
@@ -91,21 +98,54 @@ source does not contain. `stale-README.md` is kept in this folder as the specime
 **4. Link delta validation (Phase 3.5).** `./audit.sh` runs the checks and is part of the demo
 rather than a note about them. On the shipped README:
 
+`./audit.sh README.md --against stale-README.md`:
+
 ```
 == prose dashes
 ok: none
-== relative links
+
+== relative links (resolved against the README's own directory)
 ok     docs/guide.md
 ok     LICENSE
-== own anchors
-headings: 16, anchors used: 0, broken: none
+
+== heading anchors in this README
+headings: 17, anchors used: 0, broken: none
+
+== link delta against stale-README.md
+kept:    0
+added:   5
+  + https://img.shields.io/badge/tests-8%20passing-1b4332
+  + https://img.shields.io/badge/node-20%20%7C%2022-0d1b2a
+  + https://img.shields.io/badge/license-MIT-0d1b2a
+  + docs/guide.md
+  + LICENSE
+dropped: 2
+  - CONTRIBUTING.md
+  - docs/advanced.md
+
+== orphan candidates (dropped, and nothing else in the repo points at it)
+ok     CONTRIBUTING.md  still referenced by notes.md
+ok     docs/advanced.md  still referenced by notes.md
+no orphans
 ```
 
-Orphan candidates: none. `LICENSE` and `docs/guide.md` are both reachable and both linked. On
-the stale README the same script reports `BROKEN CONTRIBUTING.md` and `BROKEN docs/advanced.md`,
-which is the failure this phase exists to catch: both links were plausible and both pointed at
-files that were never there. `docs/advanced.md` was dropped rather than created, and the
-remaining content about setext headings moved into Non-goals where it belongs.
+Both links resolve against the folder the README lives in, which is the rule the skill states and
+the script now follows: an earlier version of this script tested against `$PWD`, so it passed only
+when run from the right directory. On the stale README the same script reports the two links that
+were never real, which is the failure this phase exists to catch. `docs/advanced.md` was dropped
+rather than created, and the remaining content about setext headings moved into Non-goals.
+
+Two details the script had to get right, both learned by running it: link-shaped text inside a
+fenced block is example output, not a link (the sample TOC in this README produced seven false
+anchor failures), and a raw `<h1>` tag is a heading with an anchor like any other, so the slug set
+comes from markdown headings and HTML h1 to h6 tags together.
+
+**4b. The CI claim, corrected.** The health scorecard first gave CI/CD a full bar, which claimed a
+pipeline that has never executed: this checkout has no GitHub remote, so the workflow file is
+configured and unused. A badge pointing at it would render grey. The row is now 60% and the prose
+says the workflow is written but has not run, which is checkable. The skill gained the matching
+rule under the badge bar: badge a CI pipeline only after a run on the default branch, and otherwise
+state in prose what is configured.
 
 **5. Readability pass (Phase 4).** Measured on the prose only, with fenced blocks, tables,
 images and links stripped:
@@ -142,7 +182,13 @@ note: what shipped, the ledger, the source-checked table, the link delta, and th
   was checked by rendering the page (`first-screen.png`), which is the only reason the hero text
   colour and the badge stacking were caught at all.
 - `npm test` and `npm run lint` were both run here and pass. The CI workflow in
-  `.github/workflows/ci.yml` was read but never executed, because the repo has no GitHub remote.
+  `.github/workflows/ci.yml` was read but never executed, because the repo has no GitHub remote,
+  so nothing in this demo should be read as "CI is green". The README says the workflow is
+  configured, which is all the files support.
+- The shipped CLI (`src/`, `bin/`, `test/`) makes no network calls. The two demo scripts do:
+  `render.py` posts the README to GitHub's Markdown API and fetches the capsule-render SVG, and
+  `audit.sh` is local only. Read scope claims that way: they describe the tool, not the tooling
+  around the demo.
 - The library example was read from source and checked line by line against `src/index.js`, not
   executed as a script.
 

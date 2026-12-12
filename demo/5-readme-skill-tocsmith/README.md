@@ -1,6 +1,8 @@
-<div align="center">
+<h1 align="center">tocsmith</h1>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,3&height=170&text=tocsmith&fontSize=52&fontAlignY=38&desc=Tables%20of%20contents%20for%20Markdown%2C%20anchored%20the%20way%20GitHub%20anchors%20them&descAlignY=60&fontColor=0d1b2a" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,3&height=110&desc=Tables%20of%20contents%20for%20Markdown%2C%20anchored%20the%20way%20GitHub%20anchors%20them&descAlignY=46&fontColor=0d1b2a" width="100%" />
+
+<div align="center">
 
 ![tests](https://img.shields.io/badge/tests-8%20passing-1b4332) ![node](https://img.shields.io/badge/node-20%20%7C%2022-0d1b2a) ![license](https://img.shields.io/badge/license-MIT-0d1b2a)
 
@@ -18,7 +20,7 @@ The library is one file of ES modules with no dependencies. Point it at a README
 
 ## Quick start
 
-Node 20 or newer, which the CI matrix also enforces. Check with `node -v`.
+Node 20 or newer. The workflow in `.github/workflows/ci.yml` pins the same two versions (20 and 22), so a local pass is the same check CI would run. Check yours with `node -v`.
 
 ```bash
 npm test
@@ -154,7 +156,7 @@ tocsmith/
 ├── 📄 src/index.js             parseHeadings, slugify, generateToc
 ├── 📄 test/tocsmith.test.js    node:test suite, 8 cases
 ├── 📄 docs/guide.md            sample document used in the examples above
-├── 📄 .github/workflows/ci.yml node 20 and 22, runs npm test
+├── 📄 .github/workflows/ci.yml configured for node 20 and 22, runs npm test
 └── 📄 LICENSE                  MIT
 ```
 
@@ -179,14 +181,14 @@ $ npm test
 | Category | Status | Score |
 |:---------|:------:|------:|
 | Tests | ████████████████░░░░ | 80% |
-| CI/CD | ████████████████████ | 100% |
+| CI/CD | ████████████░░░░░░░░ | 60% |
 | Type safety | ██████████░░░░░░░░░░ | 50% |
 | Documentation | ████████████████░░░░ | 80% |
 | Coverage | ░░░░░░░░░░░░░░░░░░░░ | 0% |
 
-> **Overall: 62%**, honest for a tool this size
+> **Overall: 54%**, honest for a tool this size
 
-The scores come from the repo. One test file exists and its eight tests pass, CI runs on push and pull requests across two Node versions, the code is plain JavaScript with JSDoc annotations rather than checked types, there is a README and a docs guide but no generated API reference, and nothing reports coverage, so that row is empty on purpose. A full bar for coverage would have looked better and meant nothing.
+The scores come from the repo. One test file exists and its eight tests pass. The workflow is written for two Node versions on push and pull requests, but this checkout has no GitHub remote, so it has never run and the row is scored at 60 rather than 100. The code is plain JavaScript with JSDoc annotations rather than checked types. There is a README and a docs guide but no generated API reference. Nothing reports coverage, so that row is zero on purpose. A full bar for coverage would have looked better and meant nothing.
 
 ## Contributing
 

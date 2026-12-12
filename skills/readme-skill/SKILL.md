@@ -250,11 +250,11 @@ Wait for the user's answers before proceeding to Phase 3. If the answers contrad
 
 ### The first screen contract
 
-Before scrolling, a reader should have the project. That is the whole job of the top of the file, and it has a budget: roughly the first 40 rendered lines from the H1 down to the quick start command.
+Before scrolling, a reader should have the project. That is the whole job of the top of the file, and it has a budget: roughly the first 40 rendered lines from the H1 down to the quick start command. The H1 is the `<h1>` at the top, not the project name inside a hero image; if the file has no heading before `## Quick start`, the budget has no floor and the check cannot run.
 
 Those 40 lines must carry four things:
 
-1. The name, legible as text and not only as pixels inside a hero image.
+1. The name, as a real `<h1>` or markdown H1, and legible as text rather than only as pixels inside a hero image.
 2. One sentence saying what the project is and who it is for.
 3. The install or run command, or one line telling the reader where it is.
 4. The primary call to action: try it, read the docs, or see the demo.
@@ -280,12 +280,14 @@ Every component below is a template with rules attached. Fill the template, then
 Generate a capsule-render URL based on project personality:
 
 ```markdown
-<div align="center">
+<h1 align="center">{PROJECT_NAME}</h1>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList={PALETTE}&height=200&text={PROJECT_NAME}&fontSize=50&fontAlignY=35&desc={TAGLINE}&descAlignY=55&fontColor=ffffff" width="100%" />
-
-</div>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList={PALETTE}&height=110&desc={TAGLINE}&descAlignY=46&fontColor=0d1b2a" width="100%" />
 ```
+
+The name goes in an `<h1>`, not only inside the image's `text=` parameter. Two reasons, and both are load-bearing: a real heading is what the first screen contract counts from, and an image-only title gives GitHub, screen readers, search results, and anything that parses the file nothing to read. Rendered, the H1 sits above a shorter wave band and the name is the largest thing on the page. Put the tagline in the image `desc=` and keep `text=` out of the URL, so the same sentence never appears twice.
+
+The image is decoration. Decoration is allowed to be 110 pixels tall, not 200, because every pixel of it comes out of the first screen budget below.
 
 **Palette selection by personality:**
 
@@ -359,6 +361,8 @@ Wrap in a centered code block with a box:
 Organize badges into semantic rows. Use shields.io with the user's preferred style (default: `flat`).
 
 Keep each row on one source line, badges separated by spaces. GitHub's renderer turns a single newline into a line break, so four badges written one per line become four stacked rows and spend four times the first-screen budget. Four badges on one line cost one row.
+
+**A workflow badge needs a workflow that has run.** `actions/workflow/status/{owner}/{repo}/{workflow}` renders a grey "no status" image when the file exists but has never executed, which reads as broken. Badge a CI pipeline only after a run on the default branch, and otherwise say what is true in prose ("CI is configured for Node 20 and 22") rather than pointing a badge at a run that never happened.
 
 **Row 1, status (critical health indicators).** Only include badges that the repo actually supports:
 
