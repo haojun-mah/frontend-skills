@@ -4,7 +4,11 @@
 The skill's first screen contract can only be checked against a rendered page, not a
 source file, so the demo ships the render and the screenshot together.
 
-    python3 render.py            # writes rendered.html and first-screen.png
+    python3 render.py            # writes rendered.html, first-screen.png and the card shot
+
+The card shot (../../shots/demo-5.jpg) is generated here on purpose. It was made by
+hand once and went stale for three commits, still advertising the hero defects the
+README had already fixed, so the step belongs in the pipeline that regenerates it.
 
 GitHub's own Markdown API does the conversion (no local Markdown engine, no theme
 guesses). The hero SVG is fetched once and inlined with its fadeIn animation removed,
@@ -23,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 README = HERE / "README.md"
 OUT = HERE / "rendered.html"
 SHOT = HERE / "first-screen.png"
+CARD = HERE.parent.parent / "shots" / "demo-5.jpg"
 
 CHROME_CANDIDATES = [
     "~/.agent-browser/browsers/chrome-158.0.8127.107/chrome",
@@ -118,6 +123,37 @@ def screenshot(html: Path, out: Path) -> bool:
     return out.exists()
 
 
+def card_shot(html: Path, out: Path) -> bool:
+    """The 960x800 crop the shelf card shows. Same page, narrower viewport."""
+    if not shutil.which("ffmpeg"):
+        print("no ffmpeg, skipping the card shot", file=sys.stderr)
+        return False
+    chrome = next((Path(p).expanduser() for p in CHROME_CANDIDATES if Path(p).expanduser().exists()), None)
+    chrome = chrome or (shutil.which("chromium") and Path(shutil.which("chromium")))
+    if not chrome:
+        print("no Chrome binary found, skipping the card shot", file=sys.stderr)
+        return False
+
+    raw = out.with_suffix(".raw.png")
+    subprocess.run(
+        [
+            str(chrome), "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+            "--window-size=1000,860", f"--screenshot={raw}", "--virtual-time-budget=9000",
+            html.as_uri(),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-vf", "crop=960:800:20:0", "-q:v", "3", str(out)],
+        check=True,
+    )
+    raw.unlink(missing_ok=True)
+    return out.exists()
+
+
 def main() -> int:
     body = freeze_hero(gfm(README.read_text(encoding="utf-8")))
     OUT.write_text(
@@ -127,6 +163,8 @@ def main() -> int:
     print(f"wrote {OUT.relative_to(HERE)}")
     if screenshot(OUT, SHOT):
         print(f"wrote {SHOT.relative_to(HERE)}")
+    if card_shot(OUT, CARD):
+        print(f"wrote {CARD.relative_to(HERE.parent.parent)}")
     return 0
 
 
