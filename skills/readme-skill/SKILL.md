@@ -1,6 +1,6 @@
 ---
 name: "README Generator"
-description: "Auto-generate a modern, visually rich README.md by scanning the repo, with dynamic badges, architecture diagrams, ASCII art, and visual storytelling written in plain human prose"
+description: "Auto-generate a modern, visually rich README.md by scanning the repo, with dynamic badges, architecture diagrams, ASCII art, and visual storytelling written in plain human prose, with every claim checked against manifests, scripts, and CI before it ships"
 alwaysAllow: ["Bash", "Write", "Read", "Glob", "Grep", "Edit", "WebFetch"]
 requiredSources:
   - github
@@ -66,7 +66,9 @@ If the user provides no arguments, scan the current working directory and auto-d
 
 ## Phase 1: Deep repo scan
 
-Before writing a single line, scan the repo thoroughly. Use Glob, Grep, and Read tools extensively. Collect all of the following signals:
+Before writing a single line, scan the repo thoroughly. Use Glob, Grep, and Read tools extensively. Collect all of the following signals.
+
+Scan in this session. Prior knowledge of the repo, a summary from an earlier run, and the current README's own prose are not evidence. A README that drifted yesterday is the README someone wrote from memory.
 
 ### Identity signals
 
@@ -114,6 +116,32 @@ Before writing a single line, scan the repo thoroughly. Use Glob, Grep, and Read
 - Branch strategy: check for main/master/develop branches
 - Tags: `git tag --sort=-v:refname | head -5`
 - Remote URL: extract GitHub/GitLab owner/repo
+
+### Evidence ledger, required before you write
+
+Every claim in the finished README traces back to a file you read in this run. Keep the ledger as a working note and attach it to the final report.
+
+```
+ledger:
+  package:      <name and version, verbatim from the manifest>
+  description:  <verbatim from the manifest>
+  entrypoints:  <bin / main / exports, as declared in the manifest>
+  commands:     <real commands from package.json scripts, Makefile, Taskfile, justfile>
+  install:      <verified install path, from the manifest and the lockfile>
+  requirements: <runtime versions from engines, rust-version, requires-python, CI matrix>
+  counts:       <test files, workflows, exports, endpoints: only numbers a badge or table will show>
+  doc_targets:  <files and anchors the README will link to>
+  visual_keep:  <line range of an existing hero, banner, or badge block to preserve byte for byte>
+```
+
+Rules for the ledger:
+
+- An unknown cell is a TODO, not a blank. Run `ls`, `grep`, `find`, or read the file before you write the line that depends on it.
+- Copy values verbatim. If `package.json` says `0.4.0-beta.2`, the badge and the install line say `0.4.0-beta.2`.
+- Commands must exist. A command that is not in the manifest scripts, Makefile, Taskfile, or CI config is invented, and invented commands are the fastest way to lose a reader.
+- For every API name, command, flag, config key, and import you plan to document, confirm the definition, not just a string match. Read the export file, the CLI parser, or the schema.
+- A dependency in the manifest is not a feature. Do not turn `redis` in dependencies into "ships with Redis support" unless the code calls it.
+- When `--update` runs, `visual_keep` is a byte range. Reproduce it exactly, including the surrounding HTML.
 
 ---
 
@@ -179,6 +207,7 @@ Pick 3 to 4 from this pool based on what is missing or ambiguous from the scan:
 | Refactor detected (update mode) | "Major changes detected: {changes}. I'll regenerate from scratch, and your current README will be backed up. Sound good?" |
 | Has CONTRIBUTING.md already | "You have a CONTRIBUTING.md. Want me to update it alongside the README, or leave it as-is?" |
 | No CONTRIBUTING.md | "Want me to generate a CONTRIBUTING.md as well? I can base it on your detected branch strategy and CI setup." |
+| Limited platform or scope (single node, Linux only, no streaming) | "Is there anything this deliberately does not do? One line under Non-goals saves the reader a wrong turn." |
 
 ### Interview rules
 
@@ -189,7 +218,7 @@ Pick 3 to 4 from this pool based on what is missing or ambiguous from the scan:
 5. If the user says "just do it" or "defaults are fine", proceed with sensible defaults.
 6. Max 4 questions. Respect the user's time; if the scan gave you enough, ask fewer.
 
-Wait for the user's answers before proceeding to Phase 3.
+Wait for the user's answers before proceeding to Phase 3. If the answers contradict the ledger ("we support Windows" when the CI matrix is Linux only), correct the ledger first and say so before you write a line.
 
 ---
 
@@ -209,30 +238,70 @@ Wait for the user's answers before proceeding to Phase 3.
 9. Usage / Examples
 10. API Reference (if library/API)
 11. Configuration (if .env.example or config files exist)
-12. Visual Divider
-13. Repo Health Scorecard
-14. Contributing (link or inline)
-15. License
-16. Footer with acknowledgements/links
+12. Non-goals (if scope is easy to misread)
+13. Visual Divider
+14. Repo Health Scorecard
+15. Contributing (link or inline)
+16. License
+17. Footer with acknowledgements/links
 ```
 
 **Important rule**: only include sections that the repo scan justifies. An empty section is worse than no section. A CLI tool with 2 files does not need an architecture diagram.
+
+### The first screen contract
+
+Before scrolling, a reader should have the project. That is the whole job of the top of the file, and it has a budget: roughly the first 40 rendered lines from the H1 down to the quick start command. The H1 is the `<h1>` at the top, not the project name inside a hero image; if the file has no heading before `## Quick start`, the budget has no floor and the check cannot run.
+
+Those 40 lines must carry four things:
+
+1. The name, as a real `<h1>` or markdown H1, and legible as text rather than only as pixels inside a hero image.
+2. One sentence saying what the project is and who it is for.
+3. The install or run command, or one line telling the reader where it is.
+4. The primary call to action: try it, read the docs, or see the demo.
+
+Budget rules:
+
+- The badge bar costs one or two lines. If it grows past that, badges are eating the first screen.
+- The capsule-render hero is an image, and images are tall. A 200px hero plus four badge rows plus a tech-stack pill row can spend the entire budget before the hook is visible. When that happens, cut the tech pill row, not the hook.
+- Nothing decorative goes between the hero and the hook paragraph. No second divider, no table of contents, no "About" preamble.
+- A table of contents is fine after the hook, and worth adding once the README passes roughly 150 lines or 6 top-level sections.
+- On `--style minimal` the contract is stricter: name, tagline, install, usage. Nothing else is required and nothing else may push those four down.
+
+Check it the way a reader does: render the file, look at the first screen only, and ask whether you could describe the project to someone else. If not, the top is decoration and the contract failed.
 
 ---
 
 ## Component specifications
 
+Every component below is a template with rules attached. Fill the template, then run it against the ledger. A component that cannot be filled from the ledger is a component to cut.
+
 ### HERO BLOCK, primary: capsule render (option A)
 
 Generate a capsule-render URL based on project personality:
 
-```markdown
+````markdown
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList={PALETTE}&height=200&text={PROJECT_NAME}&fontSize=50&fontAlignY=35&desc={TAGLINE}&descAlignY=55&fontColor=ffffff" width="100%" />
+<h1>{PROJECT_NAME}</h1>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList={PALETTE}&height=110&desc={TAGLINE}&descAlignY=46&fontColor=0d1b2a" width="100%" />
+
+{badges, one row}
+
+**{one sentence of pitch}**
+
+```bash
+{run command}
+```
 
 </div>
-```
+````
+
+Everything in that block lives inside one `<div align="center">`: name, wave, badge row, pitch, command. The div is the centre line, and it ends before the prose starts.
+
+The name goes in an `<h1>`, not only inside the image's `text=` parameter. Two reasons, and both are load-bearing: a real heading is what the first screen contract counts from, and an image-only title gives GitHub, screen readers, search results, and anything that parses the file nothing to read. Rendered, the H1 sits above a shorter wave band and the name is the largest thing on the page. Put the tagline in the image `desc=` and keep `text=` out of the URL, so the same sentence never appears twice.
+
+The image is decoration. Decoration is allowed to be 110 pixels tall, not 200, because every pixel of it comes out of the first screen budget below.
 
 **Palette selection by personality:**
 
@@ -241,6 +310,8 @@ Generate a capsule-render URL based on project personality:
 - Library: `customColorList=2,3` (calm blues)
 - API/Backend: `customColorList=12,13,14` (professional purples and blues)
 - DevOps: `customColorList=15,16` (orange and amber, infrastructure warmth)
+
+**Text colour follows the palette, not the template.** `fontColor=ffffff` is the default and it is wrong on every light gradient: palette `2,3` renders pale green to pale blue, and white text on it is unreadable at any size. Render the hero once and look at it before you keep it. On a light palette use a dark ink (`fontColor=0d1b2a` or the project's own text colour); on a saturated or dark palette keep white. A hero whose project name cannot be read is a decoration, and the first screen contract already says what happens to those.
 
 **Type selection:**
 
@@ -303,6 +374,10 @@ Wrap in a centered code block with a box:
 
 Organize badges into semantic rows. Use shields.io with the user's preferred style (default: `flat`).
 
+Keep each row on one source line, badges separated by spaces. GitHub's renderer turns a single newline into a line break, so four badges written one per line become four stacked rows and spend four times the first-screen budget. Four badges on one line cost one row.
+
+**A workflow badge needs a workflow that has run.** `actions/workflow/status/{owner}/{repo}/{workflow}` renders a grey "no status" image when the file exists but has never executed, which reads as broken. Badge a CI pipeline only after a run on the default branch, and otherwise say what is true in prose ("CI is configured for Node 20 and 22") rather than pointing a badge at a run that never happened.
+
 **Row 1, status (critical health indicators).** Only include badges that the repo actually supports:
 
 ```markdown
@@ -357,6 +432,8 @@ Write in a confident, plain voice. Lead with the problem, follow with the soluti
 > Building APIs shouldn't require 500 lines of boilerplate. **ProjectName** gives you type-safe endpoints, auto-generated docs, and zero-config deployment, in under 50 lines of code.
 
 Derive it from the package description, README intro (if one exists), repo topics, and code analysis.
+
+The hook sits in the first screen, right under the hero and badges. It carries the load: if someone reads only this paragraph, they should be able to say what the project is for. That is the reason the first screen contract earlier in this phase caps what may come before it.
 
 ### Features / highlights
 
@@ -438,7 +515,14 @@ cd {repo}
 {detected_install_command}
 {detected_start_command}
 ```
-```
+
+Keep the quick start to five steps or fewer, and make every step a real command from the ledger. Five is already generous; install, one config step, one run command is the shape most repos need. If a sixth step is required, it belongs in Installation or a details block, not in the quick start.
+
+When the install path has prerequisites that cause cryptic failures (a database, a compiler, a system library, a minimum runtime version), state them in one line above the code block and link to their own docs. Do not explain how to install a database in the middle of the quick start.
+
+Show the expected output or effect after the last command. One line is enough: a URL to open, a version string, a file that appears. The reader needs to know that it worked, not guess.
+
+Every command in the quick start gets run before the README ships, in a clean shell. If a command cannot be run in this environment, say so in the final report and mark it unverified. Do not present an untested command as tested.
 
 ### Architecture diagram
 
@@ -512,6 +596,22 @@ Scoring rules:
 
 Score each 0/20/40/60/80/100, use `█` for filled and `░` for empty (20 chars total bar).
 
+### Non-goals
+
+Include this section when a reasonable reader could assume the project does something it does not: a serializer that only speaks JSON, a queue with no clustering, a Linux tool with a Windows binary in the repo, a client that handles no streaming.
+
+Write it as a short list, each line naming the boundary and the alternative where one exists:
+
+```markdown
+## Non-goals
+
+- JSON only. No XML, YAML, or other formats, and no plans to add them.
+- Single node. Clustering is out of scope; use Redis or NATS if you need it.
+- Linux and macOS are tested. The Windows binary is experimental.
+```
+
+Skip the section when the scope is obvious from the hook. A section that lists fake non-goals ("not a replacement for your database" in a text formatter) is noise, and it costs more trust than it buys.
+
 ### Contributing section
 
 If the `--contributing` flag is set or the user requests it, generate a separate `CONTRIBUTING.md` with:
@@ -547,6 +647,48 @@ Close with a capsule-render footer wave (inverted):
 
 ---
 
+## Phase 3.5: Link and anchor validation
+
+Every internal link in the draft gets resolved before Phase 4. A README that ships with a dead relative link is worse than one that links nothing, because the reader trusts it and then finds nothing at the other end. This check is mechanical, and it takes a minute.
+
+### Resolve every path
+
+Extract each link target that is not `http`, `https`, `mailto`, or a pure `#anchor`. For each one:
+
+1. Strip the `#anchor` and any `?query` from the target.
+2. If it points at a file, `test -f` the path. If it points at a directory, `test -d` it. Resolve relative to the README's own directory, not the repo root.
+3. Any target that fails both is a broken link. Fix the path or drop the link. Do not ship it with a note.
+
+### Resolve every anchor
+
+For a link like `CONTRIBUTING.md#running-the-tests`:
+
+1. Convert the target heading to a GitHub slug: lowercase, drop punctuation, spaces to hyphens.
+2. Grep the target file for that heading, including `##` and `###` levels.
+3. A missing heading is a broken anchor. Either add the heading, point at an existing one, or link the file without the fragment.
+
+Anchors inside the new README point at its own headings, so run the same slug check against the draft before the heading text is final.
+
+### Build the link delta
+
+When a previous README exists, compare the old and new link sets:
+
+```
+kept:     <target in both>
+added:    <target only in the new README>
+dropped:  <target only in the old README>
+```
+
+For each dropped target, search the rest of the repo for other references: `grep -rn "<path>" --include='*.md' .` across docs, AGENTS.md, CONTRIBUTING.md, and package READMEs. If nothing else points at the file, mark it **orphan candidate**.
+
+Orphan candidates go in the report, never in a silent deletion. A file that only the README linked may still be the only record of something real, and the maintainer decides whether it leaves.
+
+### Report the delta
+
+Include the three lists in the final report, plus the orphan candidates even when the list is empty. "No orphans" is a result worth stating.
+
+---
+
 ## Phase 4: Human language pass
 
 Before you finish, reread every sentence you wrote and rewrite the AI tells out of it. A README full of them reads like marketing copy, and readers have learned to stop trusting it. The reference for this pass is the humanizer skill (github.com/blader/humanizer), which is built on Wikipedia's "Signs of AI writing". Apply it as follows:
@@ -570,6 +712,19 @@ Before you finish, reread every sentence you wrote and rewrite the AI tells out 
 **Stock words.** Watch for "robust", "seamless", "leverage", "comprehensive", "powerful", "innovative", "vibrant", "meticulous", "showcase", "landscape". Use the plain word instead.
 
 **Rhythm.** Vary sentence length. Read the draft aloud; anything that sounds like a pitch deck, rewrite it.
+
+**Reading level.** Aim for roughly grade 9 on the Flesch-Kincaid scale, which is the level a daily newspaper sits at. Many readers of a software README are working in a second language, and a lower grade level is not a lower standard, it is a wider audience. You do not need a script or a Ruby gem; the checks below catch most of what drives the score up:
+
+- **Sentence length.** Split anything past about 20 words. One idea per sentence beats two clauses joined by a comma.
+- **Words per sentence, on average.** Count a paragraph: total words divided by sentences. Above 20 is heavy. Below 12 starts to read like a children's book, so use it as a warning, not a target.
+- **Word length.** Prefer the short word when both mean the same thing: "use" over "utilize", "help" over "facilitate", "start" over "initialize" outside code, "show" over "demonstrate". Technical terms, API names, and commands are exempt.
+- **Active voice.** "The CLI writes the file" beats "the file is written by the CLI". Passive is fine when the actor is unknown or irrelevant; it is not fine as a default.
+- **Noun stacking.** Two modifiers before a noun at most. "The recently revised standardized testing protocol" is three, and the reader has to parse it backwards.
+- **One level of nesting.** A relative clause inside a relative clause is a rewrite waiting to happen, whatever the vocabulary.
+- **Explicit connections.** Use "because", "so", "however", and "therefore" when one sentence explains another. Do not make the reader infer the link.
+- **Jargon on first use.** Expand an acronym the first time it appears, and skip the expansion if the audience is guaranteed to know it. Either way, decide deliberately.
+
+Run this pass on the prose only. Headings, alt text, table cells, and callouts are prose too, so they get the same treatment. Code, commands, paths, output blocks, and badge URLs keep their exact content.
 
 **What to keep.** Every fact, number, command, path, URL, version, and license stays exactly as detected. This pass changes prose only. If you are unsure whether a sentence carries information, keep it.
 
@@ -713,12 +868,70 @@ Used when the codebase underwent a major refactor: language migration, monorepo 
 **Regenerate behavior:**
 
 1. Back up the existing README to `README.old.md`
-2. Run the full generation pipeline from scratch (Phase 1, 2, 3, 4)
+2. Run the full generation pipeline from scratch (Phase 1, 2, 3, 3.5, 4)
 3. In the interactive interview (Phase 2.5), show the user what changed:
 
    > "Detected major changes: migrated from JavaScript to TypeScript, added monorepo structure. I'll regenerate the README from scratch. Your previous README is backed up at `README.old.md`."
 
 4. Write the new README with full markers
+
+### API drift protocol, run in both strategies
+
+A README lies in a specific way: the sentence stays true-looking while the symbol under it moves. Update mode exists mostly to catch that. Run this before you touch any prose, whichever strategy you picked, and run it on user-written sections too. Those are the ones nobody has checked.
+
+**1. Extract what the README claims.** Walk the existing README and list:
+
+- every import path
+- every public function, class, method, type, and option name
+- every CLI command, subcommand, and flag
+- every config key, environment variable, and file path
+
+Several of these appear inside code fences and are easy to miss on a read-through. Extract them with a grep over the fenced blocks rather than from memory.
+
+**2. Find the authoritative definition for each one.** Match the claim type to its source of truth:
+
+| Claim type | Authoritative source |
+|---|---|
+| Package name, version, bin, exports | `package.json`, `Cargo.toml`, `pyproject.toml`, `go.mod`, `*.gemspec` |
+| Import path | The entry file plus the manifest `exports` field, and the module layout |
+| Function, class, method | The definition in source: signature, defaults, return type |
+| CLI command and flag | The parser: `clap`, `cobra`, `argparse`, `commander`, `yargs` |
+| Config key, env var | The schema, the config loader, `.env.example` |
+| File path in the repo | The filesystem |
+
+Create a link or a doc reference for anything the repo has moved: `docs/`, `CHANGELOG.md`, and migration notes often hold the rename the README missed.
+
+**3. Classify each mismatch.** Do not lump everything into "stale". Name it, with evidence:
+
+| Drift | Meaning | Example |
+|---|---|---|
+| **Renamed** | Same job, new name | `createClient` became `buildClient` |
+| **Removed** | Gone, no replacement | the `--legacy` flag |
+| **Moved** | Same name, new location | `pkg/utils` became `pkg/core/utils` |
+| **Changed** | Same name, new shape | an option flipped from string to object |
+| **Undocumented** | Real and exported, absent from the README | a new `stream()` method |
+| **Ambiguous** | Source does not settle it | the wrapper lives in a plugin package |
+
+**4. Rewrite from source.** The corrected example uses the current name, the current import path, the current argument shape. Cite the file that proves it in the report, not in the README prose.
+
+**5. Never invent a bridge.** If the source has no `buildClient` alias but the README says `createClient`, the answer is the new name. Do not print a compatibility wrapper, an alias, or a note saying the old name still works unless you found that code. If the replacement is genuinely unclear, say so in the interview and leave a maintainer-facing note instead of a guess.
+
+**6. Mention the old name once, as history.** A short line in the changelog sense ("`createClient` was renamed to `buildClient` in v3") helps readers arriving from an old tutorial. It never appears as current API.
+
+**7. Verify the corrected snippet.** Run the command or the example when the environment allows it. When it does not, say which check you skipped. "Could not run, no database in this environment" is an honest line. A silent unchecked example is not.
+
+### Sections that carry drift risk
+
+Some generated sections go stale on their own, without anyone editing prose:
+
+- **Badge bar**: a version badge or a workflow badge points at a name that changed.
+- **Tech stack icons**: a dependency left the manifest and the pill is still there.
+- **Architecture diagram**: a node names a service that no longer exists.
+- **Directory tree**: a folder was renamed.
+- **Health scorecard**: tests went from 12 to 40 and the bar still reads 60.
+- **Quick start**: the install command or the script name moved.
+
+In merge mode, re-derive each of these from the fresh scan. Do not leave a generated section alone because it has markers; markers mean you may rewrite it, not that it is still true.
 
 ### Section markers
 
@@ -762,18 +975,132 @@ Sections without markers are considered user-written and are never modified duri
 
 ## Critical rules
 
-1. **Never invent features.** Only describe what the code actually does.
-2. **Never include empty sections.** If there is nothing to say, skip it.
-3. **Never dump 20+ badges.** Curate. Only meaningful status indicators.
-4. **Always verify URLs.** Test that badge URLs use correct owner/repo/workflow names.
-5. **Always use the detected license.** Do not guess.
+1. **Never invent features.** Only describe what the code actually does. A dependency in the manifest is not a feature until something calls it.
+2. **Never include empty sections.** If there is nothing to say, skip it. A heading with one thin sentence is a dead section, and it reads as unfinished.
+3. **Never dump 20+ badges.** Curate. Only meaningful status indicators, and only ones whose target resolves. A red or broken badge is worse than no badge.
+4. **Always verify URLs.** Test that badge URLs use correct owner/repo/workflow names and that the registry accepts the package name.
+5. **Always use the detected license.** Do not guess, and do not state a license that has no `LICENSE` file behind it.
 6. **Always preserve existing user content** in update mode.
-7. **Always center the hero block** with `<div align="center">`.
+7. **Always center the hero block.** The `<h1>` and the badge bar go inside `<div align="center">`; the capsule-render image does not need the wrapper, since it already spans the full width. What matters is that the name, the badges and the tagline all sit on the same centre line.
 8. **Always match the capsule-render palette** between hero and footer.
 9. **The tagline is the most important line.** Spend time on it. It must be specific, not generic.
 10. **Write for humans.** The hook paragraph should read like something a person wrote, not a feature list.
 11. **No em or en dashes in prose.** Check the finished README for them before writing it; replace each with a comma, colon, period, or parentheses. This is Phase 4's hard rule.
 12. **Run the Phase 4 human pass on every generation and regeneration**, including `--update` merges where you touch prose.
+13. **Every command, version, and API name in the README appears in the evidence ledger** with a file behind it. If you cannot point at the file, cut the claim.
+14. **Land the project in the first screen.** Name, one-sentence pitch, install or run command, primary action, all within roughly 40 rendered lines. Decoration that pushes them down is cut, not kept.
+15. **Quick start is five steps or fewer**, every step a real command, with the expected result shown after the last one.
+16. **Resolve every internal link and anchor** before the README ships (Phase 3.5). Zero broken relative links, zero missing heading anchors, and an orphan-candidate list in the report even when it is empty.
+17. **For `--update`, run the API drift protocol** and report renamed, removed, moved, and changed symbols with the source file that proves each one. Never invent a compatibility alias to keep an old example alive.
+18. **State non-goals when scope is easy to misread.** One short list beats having the reader discover the boundary the hard way.
+
+---
+
+## Quality checklist
+
+Run this against the draft before the report. It is the last gate, and every line is checkable.
+
+**Content and truth**
+
+- [ ] Every command in the README exists in the manifest scripts, Makefile, Taskfile, or CI config
+- [ ] Every version string matches the manifest
+- [ ] Every API name, flag, and config key resolves to a definition in source
+- [ ] No feature is claimed that the code does not implement
+- [ ] Code examples are real and runnable, with all imports present
+- [ ] Examples were run, or the report names exactly which ones were not
+- [ ] The license in the README matches the `LICENSE` file
+- [ ] Non-goals or limits are stated where scope is easy to misread
+
+**First screen**
+
+- [ ] Name appears as text, not only inside a hero image
+- [ ] One sentence says what the project is and who it is for
+- [ ] Install or run command is visible in the first screen, or one line points to it
+- [ ] Primary action is visible: try it, docs, or demo
+- [ ] The badge bar costs at most two lines
+
+**Structure**
+
+- [ ] Quick start is five steps or fewer
+- [ ] No orphan sections: every heading has enough content to justify it
+- [ ] No section restates its own heading in the first line
+- [ ] Table of contents present past roughly 150 lines or 6 top-level sections
+- [ ] `<details>` used only for secondary content, never for install or first example
+- [ ] The section order puts evaluate and adopt before depth and governance
+
+**Links and visuals**
+
+- [ ] Every relative file link resolves with `test -f` or `test -d`
+- [ ] Every heading anchor resolves against the target file, or against this README
+- [ ] Orphan candidates are listed in the report
+- [ ] Badges are meaningful and resolve; broken or decorative ones are gone
+- [ ] Screenshots and diagrams match the current UI, or they are versioned in the filename
+- [ ] Hero, footer, and dividers share one palette
+- [ ] Alt text on every image
+
+**Language**
+
+- [ ] No em or en dashes in prose
+- [ ] Sentences average under about 20 words
+- [ ] Active voice by default
+- [ ] No stock words: robust, seamless, leverage, comprehensive, powerful, cutting-edge
+- [ ] Headings in sentence case, no decorative emoji in headings
+- [ ] Acronyms expanded on first use, or deliberately left alone for a specialist audience
+
+---
+
+## Anti-patterns
+
+Each of these is a failure mode the phases above are built to prevent. When a draft shows one, fix it rather than report it.
+
+**The ghost town.** No README, or a title and nothing else. Even one sentence, one install command, and a license beats this.
+
+**The novel.** Two thousand lines covering an API reference, tutorials, and architecture decisions. The reader cannot find the install line. Split the depth into `docs/` and link it.
+
+**The lie.** Features that were removed, commands that were renamed, examples that were never run. This is the most expensive failure on the list, because it costs the reader time before they can even tell the README is wrong. Phase 1's ledger and the API drift protocol exist for it.
+
+**Badge soup.** Fifteen badges above the fold, several broken, none read. Three to five meaningful ones, maximum.
+
+**The wall of text.** Paragraphs with no headings, no code, no list. Scanners bounce.
+
+**Pseudocode fantasy.** Examples that look plausible and do not run: missing imports, undeclared variables, omitted setup, subtly wrong syntax. Test them or mark them untested.
+
+**The TODO graveyard.** "Coming soon", "TODO: document config", left for months. Remove the section or write it.
+
+**Template zombie.** Placeholder text still in place: "Project Name Here", "Describe your project". A filled-in minimal README beats a hollow polished one.
+
+**Install and pray.** `npm install my-package` with no runtime version, no system dependency, no verification step. Installation is the highest-friction moment and the most common place to lose a reader.
+
+**The resume.** Author bio and sponsor links above the install command. Project first; the person goes at the bottom.
+
+**API dump.** Every signature pasted inline with no narrative. Three to five usage-oriented examples, then a link to generated docs.
+
+**Jargon gate.** "A CRDT-based WASM runtime for DAG-structured causal consistency in AP systems." Plain sentence first, precise terminology second.
+
+**The stale screenshot.** A UI shot from three versions ago. Version the filename, or delete the image.
+
+**The orphan section.** A roadmap with nothing on it, an FAQ with one question, a troubleshooting section that says "none yet". Cut it and add it back when it has content.
+
+**Decoration over information.** A hero, two divider waves, a tech pill row, and a table of contents before the first sentence of prose. The visual system serves the reader; when it delays the answer, it is the problem.
+
+---
+
+## Report format
+
+Close every run with these five parts, in this order. Short, factual, and each one backed by a file or a command.
+
+1. **What shipped.** The README path, the style, and the sections included with a one-line reason for each.
+2. **Evidence ledger.** The Phase 1 ledger, filled in, so the reader can audit every claim.
+3. **Source checked.** A compact table for anything asserted about the code:
+
+   | Claim in README | Source file | Checked how |
+   |---|---|---|
+   | `pnpm build` exists | `package.json#scripts.build` | read the manifest |
+   | `createClient(opts)` | `src/client.ts:24` | read the signature |
+   | Node 20 or newer | `package.json#engines.node` | read the manifest |
+
+4. **Link delta.** `kept` / `added` / `dropped`, plus orphan candidates, or an explicit "no orphans".
+5. **What was not verified.** Commands not run, examples not executed, badges whose upstream could not be reached. Naming the gap is what makes the rest of the report trustworthy.
 
 ---
 
@@ -786,11 +1113,7 @@ For a TypeScript + React + PostgreSQL web app called "Velox":
 
 [Build ✓] [Coverage 94%] [MIT License] [v2.1.0]
 
-[TS] [React] [Node.js] [PostgreSQL] [Docker]     ← skillicons.dev
-
 [★ 1.2k] [⑂ 340] [28 contributors]
-
----
 
 > Build real-time dashboards without the boilerplate. Velox gives you
 > live data subscriptions, pre-built components, and one-click deploy,
@@ -804,6 +1127,7 @@ For a TypeScript + React + PostgreSQL web app called "Velox":
 ## Quick start
 [tabbed npm/yarn/pnpm install]
 [3-line getting started code]
+[expected output: the URL to open]
 
 [thin gradient divider]
 
@@ -812,6 +1136,9 @@ For a TypeScript + React + PostgreSQL web app called "Velox":
 
 ## Project structure
 [Emoji-annotated tree]
+
+## Non-goals
+[One short list, only if scope is easy to misread]
 
 ## Health
 [Unicode progress bar scorecard]
