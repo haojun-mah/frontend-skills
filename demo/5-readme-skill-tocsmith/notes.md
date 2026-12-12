@@ -57,11 +57,11 @@ exist (the CLI takes `--write`), and a depth argument that takes a bare number, 
 string. The five-steps rule also reshaped the quick start: `npm install -g .` was moved out of
 the block into an optional line below it so the block stays at two commands.
 
-**2. First screen contract.** The project lands by line 20: `<h1 align="center">tocsmith</h1>` at
-line 1, the wave band with the tagline under it, one badge row at line 5, the pitch at line 7, the
-run command at line 10, and `## Quick start` at line 21 with its first command at line 25. The
-tech-pill row the old template would have put in that space was cut, which is the budget rule
-doing its job: three badges on one line instead of three badge rows plus icons.
+**2. First screen contract.** The project lands by line 12: `<h1 align="center">tocsmith</h1>` at
+line 1, the 110px wave band with the tagline at line 3, one badge row at line 7, the pitch at line
+9, and the run command at line 12. `## Quick start` follows at line 21. The tech-pill row the old
+template would have put in that space was cut, which is the budget rule doing its job: three
+badges on one line instead of three badge rows plus icons.
 
 The first draft of this README had no H1 at all: the name lived only in the hero image's `text=`
 parameter. That is a real failure of the contract, not a formality, because an image-only title
