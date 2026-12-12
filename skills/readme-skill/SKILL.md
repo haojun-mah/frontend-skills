@@ -279,11 +279,25 @@ Every component below is a template with rules attached. Fill the template, then
 
 Generate a capsule-render URL based on project personality:
 
-```markdown
-<h1 align="center">{PROJECT_NAME}</h1>
+````markdown
+<div align="center">
+
+<h1>{PROJECT_NAME}</h1>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList={PALETTE}&height=110&desc={TAGLINE}&descAlignY=46&fontColor=0d1b2a" width="100%" />
+
+{badges, one row}
+
+**{one sentence of pitch}**
+
+```bash
+{run command}
 ```
+
+</div>
+````
+
+Everything in that block lives inside one `<div align="center">`: name, wave, badge row, pitch, command. The div is the centre line, and it ends before the prose starts.
 
 The name goes in an `<h1>`, not only inside the image's `text=` parameter. Two reasons, and both are load-bearing: a real heading is what the first screen contract counts from, and an image-only title gives GitHub, screen readers, search results, and anything that parses the file nothing to read. Rendered, the H1 sits above a shorter wave band and the name is the largest thing on the page. Put the tagline in the image `desc=` and keep `text=` out of the URL, so the same sentence never appears twice.
 
@@ -967,7 +981,7 @@ Sections without markers are considered user-written and are never modified duri
 4. **Always verify URLs.** Test that badge URLs use correct owner/repo/workflow names and that the registry accepts the package name.
 5. **Always use the detected license.** Do not guess, and do not state a license that has no `LICENSE` file behind it.
 6. **Always preserve existing user content** in update mode.
-7. **Always center the hero block** with `<div align="center">`.
+7. **Always center the hero block.** The `<h1>` and the badge bar go inside `<div align="center">`; the capsule-render image does not need the wrapper, since it already spans the full width. What matters is that the name, the badges and the tagline all sit on the same centre line.
 8. **Always match the capsule-render palette** between hero and footer.
 9. **The tagline is the most important line.** Spend time on it. It must be specific, not generic.
 10. **Write for humans.** The hook paragraph should read like something a person wrote, not a feature list.
