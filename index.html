@@ -1,15 +1,15 @@
 <!doctype html>
-<!-- Frontend Skills: the showcase for four curated UI agent skills.
+<!-- Frontend Skills: the showcase for five curated agent skills.
      data-type service (a curated shelf, not an app); palette white-signal-red, type schibsted, radius soft.
      Photos: one Wikimedia Commons stand-in (CC BY 2.0, Shixart1985), credited in the footer. -->
 <html lang="en" data-radius="soft">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Frontend Skills: four curated UI agent skills, each with a demo</title>
-<meta name="description" content="A curated shelf of agent skills for frontend and UI work, each one proven by a demo it built.">
+<title>Frontend Skills: five curated agent skills, each with a demo</title>
+<meta name="description" content="A curated shelf of agent skills for frontend, UI and documentation work, each one proven by a demo it built.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Frontend Skills: four curated UI agent skills">
+<meta property="og:title" content="Frontend Skills: five curated agent skills">
 <meta property="og:description" content="Each skill on this shelf built its own demo. Open the demos, then install what you like.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,9 @@
 @media (max-width: 359px) { .nav__bar { padding-inline: 6px; gap: 6px; } .nav:not(.is-open) .nav__actions .btn { padding-inline: var(--s-2); } }
 .panel:has(> a > .shot), .panel:has(> .shot) { min-height: 0; flex: 0 0 auto; }
 .shot { display: block; width: 100%; height: auto; border-radius: var(--radius, 8px); position: static; object-fit: fill; }
+.shelf-note { align-self: start; display: grid; gap: var(--s-4); padding-block: var(--s-2); }
+.shelf-note .rows { margin: 0; }
+.shelf-note .card__link { margin-top: 0; }
 </style>
 <script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -69,14 +72,14 @@
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
-          <h1 id="hero-h">4 agent skills for UI work, proven</h1>
-          <p class="t-lead">Four curated skills for frontend and design work. Each one built the demo it ships with, so you can judge the output before you install.</p>
+          <h1 id="hero-h">5 agent skills for UI and docs work, proven</h1>
+          <p class="t-lead">Five curated skills for frontend, design and documentation work. Each one built the demo it ships with, so you can judge the output before you install.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#shelf">See the shelf<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
             <a class="btn btn--secondary" href="#proof">See the proof</a>
           </div>
           <dl class="hero-facts">
-            <div><dt>Skills</dt><dd>Four, curated</dd></div>
+            <div><dt>Skills</dt><dd>Five, curated</dd></div>
             <div><dt>Demos</dt><dd>One per skill</dd></div>
             <div><dt>Install</dt><dd>One command each</dd></div>
           </dl>
@@ -92,7 +95,7 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="shelf-h">The shelf. <span class="muted">Four skills, each with the demo it built.</span></h2>
+          <h2 id="shelf-h">The shelf. <span class="muted">Five skills, each with the demo it built.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
@@ -118,6 +121,23 @@
           <p>A hard floor against generated-UI defaults, 110 gates deep, plus a lint runner. Its audit took one page from 47 failures to zero.</p>
           <div class="panel"><a href="demo/4-hallmark-before-after/index.html" aria-label="Open the before and after demo"><img class="frame__img shot" src="shots/demo-4.jpg" alt="One page before and after the Hallmark audit: gradient purple to clean editorial" loading="lazy" data-source="shoot" data-subject="the Hallmark before and after demo"></a></div>
         </article>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>tocsmith, by readme-skill</h3>
+          <p>A README written from evidence: every claim traced to a manifest, every command checked against the real CLI, then rendered and looked at before it shipped.</p>
+          <div class="panel"><a href="demo/5-readme-skill-tocsmith/rendered.html" aria-label="Open the tocsmith README demo"><img class="frame__img shot" src="shots/demo-5.jpg" alt="The tocsmith README as GitHub renders it: a gradient hero with dark readable text, one badge row, the quick start above the fold" loading="lazy" data-source="shoot" data-subject="the tocsmith README demo"></a></div>
+        </article>
+        <div class="span-6 start-7 shelf-note">
+          <p class="t-label muted">What the narrator checked</p>
+          <ul class="rows">
+            <li><span class="rows__name">Evidence ledger</span><p>Each version, command and export pinned to the file it came from.</p><span class="rows__value">14 claims</span></li>
+            <li><span class="rows__name">Drift pass</span><p>Documented commands read against the parser, symbols against the exports.</p><span class="rows__value">8 rows</span></li>
+            <li><span class="rows__name">Link and anchor</span><p>Every relative path and heading anchor opened before the file shipped.</p><span class="rows__value">0 broken</span></li>
+            <li><span class="rows__name">First screen</span><p>Rendered and looked at: hero legible, pitch and command above the fold.</p><span class="rows__value">line 19</span></li>
+          </ul>
+          <p><a class="card__link" href="demo/5-readme-skill-tocsmith/notes.md">Which enhancements this demo exercised<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -153,6 +173,7 @@
           <p class="t-label muted">From their repos</p>
           <p>npx skills add github.com/Leonxlnx/taste-skill --skill design-taste-frontend</p>
           <p>npx skills add nutlope/hallmark</p>
+          <p>cp -r frontend-skills/skills/readme-skill ~/.agents/skills/</p>
         </div>
       </div>
       <div class="panel" style="margin-top: var(--s-6)"><img class="frame__img shot" src="shots/demo-4.jpg" alt="The Hallmark audit before and after, the demo the audit command produced" loading="lazy" data-source="shoot" data-subject="the audit demo"></div>
@@ -175,8 +196,8 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Frontend Skills</a>
           <p class="footer__lede">A curated shelf of agent skills for frontend and UI work, each proven by a demo.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Shelf</h3><ul><li><a href="#shelf">The four skills</a></li><li><a href="#proof">Proof</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Demos</h3><ul><li><a href="demo/1-frontend-design-skylark.html">Skylark</a></li><li><a href="demo/2-ui-ux-pro-max-ledger.html">Ledger</a></li><li><a href="demo/3-taste-kolin/index.html">Kolin</a></li><li><a href="demo/4-hallmark-before-after/index.html">Hallmark audit</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Shelf</h3><ul><li><a href="#shelf">The five skills</a></li><li><a href="#proof">Proof</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demos</h3><ul><li><a href="demo/1-frontend-design-skylark.html">Skylark</a></li><li><a href="demo/2-ui-ux-pro-max-ledger.html">Ledger</a></li><li><a href="demo/3-taste-kolin/index.html">Kolin</a></li><li><a href="demo/4-hallmark-before-after/index.html">Hallmark audit</a></li><li><a href="demo/5-readme-skill-tocsmith/rendered.html">tocsmith</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Install</h3><ul><li><a href="#install">Commands</a></li><li><a href="https://github.com/haojun-mah/frontend-skills">Repository</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://github.com/haojun-mah/frontend-skills/issues">Open an issue</a></li></ul></div>
       </div>
