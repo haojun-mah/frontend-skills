@@ -46,7 +46,7 @@ A hard floor against generated-UI defaults, 110 gates deep, with a lint runner (
 <tr>
 <td colspan="2" valign="top">
 
-### 📝 [readme-skill](skills/readme-skill/) — narrator
+### 📝 [readme-skill](skills/readme-skill/): narrator
 Reads the repo before it writes: an evidence ledger pins every claim to a manifest, a script or a CI file, an API drift pass checks documented commands against the real exports, and a link delta pass checks every path and anchor before the file ships. Then it builds the page around a hero, a hook and a first screen contract. Its demo, [tocsmith](demo/5-readme-skill-tocsmith/), is a real CLI with the README this skill wrote and the render that checked it.
 
 </td>
@@ -67,7 +67,7 @@ Every demo is self-contained HTML in [`demo/`](demo/). Click through, or look at
 | [Ledger — billing dashboard](demo/2-ui-ux-pro-max-ledger.html) | ui-ux-pro-max | [![Ledger](shots/demo-2.jpg)](demo/2-ui-ux-pro-max-ledger.html) |
 | [Kolin — enamel kettle product page](demo/3-taste-kolin/index.html) | design-taste-frontend | [![Kolin](shots/demo-3.jpg)](demo/3-taste-kolin/index.html) |
 | [Hallmark before/after — 47 gates to 0](demo/4-hallmark-before-after/index.html) | hallmark | [![Hallmark](shots/demo-4.jpg)](demo/4-hallmark-before-after/index.html) |
-| [tocsmith — a CLI README](demo/5-readme-skill-tocsmith/rendered.html) | readme-skill | [![tocsmith](shots/demo-5.jpg)](demo/5-readme-skill-tocsmith/rendered.html) |
+| [tocsmith, a CLI README](demo/5-readme-skill-tocsmith/rendered.html) | readme-skill | [![tocsmith](shots/demo-5.jpg)](demo/5-readme-skill-tocsmith/rendered.html) |
 
 - **Skylark** shows `frontend-design` producing one committed look (warm paper, ink navy, a single coral signal) instead of a generic gradient hero.
 - **Ledger** uses the skill's palette and typography data — columns, stat cards, status pills, an invoice table.
