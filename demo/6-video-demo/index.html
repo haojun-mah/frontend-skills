@@ -91,7 +91,7 @@ ol.steps { counter-reset: step; }
 ol.steps strong { display: block; font-weight: 700; }
 ol.steps span { display: block; color: var(--muted); font-size: var(--t-sm); }
 
-pre { margin: 0 0 var(--s-4); padding: var(--s-5); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; background: var(--ink-2); }
+pre { margin: 0 0 var(--s-4); padding: var(--s-5); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; background: var(--ink-2); white-space: pre-wrap; }
 code { font-family: var(--mono); font-size: var(--t-sm); }
 pre code { color: var(--paper); }
 pre .c { color: var(--muted); }
@@ -111,7 +111,7 @@ footer p { max-width: 70ch; }
     <div>
       <h1>A 69.6 second demo, typeset then narrated</h1>
       <div class="accent-bar"></div>
-      <p class="lead">Six scenes, six narrations, one ffmpeg timeline.</p>
+      <p class="lead">Six scenes, six narrations, one timeline.</p>
     </div>
     <ul class="facts">
       <li><dt>Duration</dt><dd>69.6s</dd></li>
@@ -126,7 +126,7 @@ footer p { max-width: 70ch; }
 <section>
   <div class="wrap">
     <h2>The cut, in three frames</h2>
-    <p>Frames pulled from the finished file, not the source.</p>
+    <p>Frames pulled from the finished file.</p>
     <div class="strip">
       <figure>
         <img src="../../skills/video-demo/example/keyframes/kf-hook.jpg" alt="The hook scene: Frontend Skills in serif capitals over dark ink, subtitle The shelf that checks its own output">
@@ -144,11 +144,11 @@ footer p { max-width: 70ch; }
     <div class="preview">
       <div>
         <img src="../../skills/video-demo/example/preview.gif" alt="Three seconds of the shelf scene playing, the frame creeping inward while the footer URL stays put">
-        <small>3.0s from 00:24, 480px wide, 460KB. The 8.6MB cut stays out of the repo.</small>
+        <small>3.0s from 00:24, 480px, 460KB. The 8.6MB cut stays out.</small>
       </div>
       <div class="stack">
         <h3>What moves</h3>
-        <p>A held frame creeps inward 4 percent and scenes crossfade over 0.7 seconds. A still slide reads as a screenshot.</p>
+        <p>A held frame creeps inward 4 percent, scenes crossfade over 0.7 seconds. A still slide reads as a screenshot.</p>
         <p>Narration sets the timing: lengths come from <span class="mono">ffprobe</span> on each WAV, plus 0.8 seconds so a crossfade never lands on a word.</p>
       </div>
     </div>
@@ -158,28 +158,28 @@ footer p { max-width: 70ch; }
 <section>
   <div class="wrap">
     <h2>Two passes, one fix list</h2>
-    <p>Six criteria at 1 to 5, scored against the frames above and the mixed level. Five defects came back, invisible while building.</p>
+    <p>Six criteria at 1 to 5, against the frames above and the mixed level. Five defects came back, invisible while building.</p>
     <table>
       <caption>Rubric, v1 and v2</caption>
       <thead>
         <tr><th scope="col">Criterion</th><th scope="col">v1</th><th scope="col">v2</th><th scope="col">What the second pass changed</th></tr>
       </thead>
       <tbody>
-        <tr><td>Readability</td><td class="num">4</td><td class="num">5</td><td>Scene ids removed from the footer slot</td></tr>
-        <tr><td>Visual design</td><td class="num">3</td><td class="num">4</td><td>Push-in, accent bars, outro kicker cleared</td></tr>
+        <tr><td>Readability</td><td class="num">4</td><td class="num">5</td><td>Scene ids out of the footer</td></tr>
+        <tr><td>Visual design</td><td class="num">3</td><td class="num">4</td><td>Push-in, accent bars, kicker cleared</td></tr>
         <tr><td>Pacing</td><td class="num">4</td><td class="num">4</td><td>Narration set it first</td></tr>
         <tr><td>Audio quality</td><td class="num">3</td><td class="num">5</td><td><span class="mono">loudnorm</span> to -16 LUFS, 1s fade</td></tr>
         <tr><td>Audio-video sync</td><td class="num">5</td><td class="num">5</td><td>Measured WAVs, 0.8s tail</td></tr>
-        <tr><td>Transitions</td><td class="num">4</td><td class="num">4</td><td>Crossfades, plus fade to black</td></tr>
+        <tr><td>Transitions</td><td class="num">4</td><td class="num">4</td><td>Crossfades, fade to black</td></tr>
       </tbody>
       <tfoot>
         <tr><td>Verdict</td><td class="num">23</td><td class="num">27</td><td>of 30</td></tr>
       </tfoot>
     </table>
-    <h3>The five the first pass found</h3>
+    <h3>What the first pass found</h3>
     <div class="defect"><b>audio</b><p>Mean volume -25.9 dB, which reads as broken-quiet. The endpoint assumes a mixer follows it.</p></div>
     <div class="defect"><b>chrome</b><p>The footer carried the scene id instead of the URL. Debug data that reaches a render ships.</p></div>
-    <div class="defect"><b>kicker</b><p>The outro wore the hook&rsquo;s label; the spec forgot to clear it.</p></div>
+    <div class="defect"><b>kicker</b><p>The outro wore the hook&rsquo;s label; the spec never cleared it.</p></div>
     <div class="defect"><b>motion</b><p>Every slide was static, which reads as generated. A 4 percent push-in fixed it.</p></div>
     <div class="defect"><b>ending</b><p>The file stopped mid-breath. A 1s video fade and 0.8s audio fade close it.</p></div>
   </div>
@@ -207,7 +207,7 @@ node scripts/assemble.js scenes.json out.mp4
       <h2>What it cost</h2>
       <ol class="steps">
         <li><div><strong>A spec, not a script</strong><span>Each scene is a template plus data.</span></div></li>
-        <li><div><strong>Measured durations</strong><span>TTS runs before the timeline exists; every length is a measurement.</span></div></li>
+        <li><div><strong>Measured durations</strong><span>TTS runs before the timeline; every length is measured.</span></div></li>
         <li><div><strong>Pairwise merge</strong><span>A six-input xfade graph OOM-killed ffmpeg on 8GB. Two at a time holds peak memory near one segment.</span></div></li>
         <li><div><strong>Magic bytes</strong><span>TTS can return JSON under a .wav name, so the script checks for RIFF before it trusts a 200.</span></div></li>
         <li><div><strong>One critique pass</strong><span>Scored, fixed, regenerated, rescored. A second pass is the owner&rsquo;s call.</span></div></li>
@@ -218,7 +218,7 @@ node scripts/assemble.js scenes.json out.mp4
 
 <footer>
   <div class="wrap">
-    <p>Built with <a href="../../skills/video-demo/SKILL.md">skills/video-demo</a> from <a href="../../skills/video-demo/example/scenes.json">its example spec</a>. Both passes are in <a href="../../skills/video-demo/example/rubric.md">rubric.md</a>. The 8.6MB cut is not in the repo, and it was filmed before this skill joined the shelf, which is why its scenes still say five.</p>
+    <p>Built with <a href="../../skills/video-demo/SKILL.md">skills/video-demo</a> from <a href="../../skills/video-demo/example/scenes.json">its example spec</a>. Both passes are in <a href="../../skills/video-demo/example/rubric.md">rubric.md</a>. The 8.6MB cut is not in the repo; it was filmed before this skill joined, so its scenes still say five.</p>
   </div>
 </footer>
 
