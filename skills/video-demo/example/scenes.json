@@ -1,0 +1,108 @@
+{
+  "title": "Frontend Skills: the shelf that checks its own output",
+  "brand": "Frontend Skills",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voice": "serena",
+  "scenes": [
+    {
+      "id": "s1-hook",
+      "narration": "Most frontend skills for coding agents fail in one of two ways. They promise taste with no floor, or a floor with no taste.",
+      "template": "title",
+      "bg": "ink",
+      "title": "Frontend Skills",
+      "subtitle": "The shelf that checks its own output",
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": "a video demo"
+    },
+    {
+      "id": "s2-problem",
+      "narration": "A skill that claims taste but cannot check its output is just a longer prompt. This shelf pairs direction with verification.",
+      "template": "statement",
+      "bg": "paper",
+      "statement": "A skill that claims taste but cannot check its output is just a longer prompt.",
+      "attribution": "— the shelf's own thesis",
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": null
+    },
+    {
+      "id": "s3-shelf",
+      "narration": "Five skills make the shelf. Frontend design sets the direction. U I U X pro max supplies the design data. Design taste frontend and Hallmark verify the finished page. And readme skill narrates the repo.",
+      "template": "cards",
+      "bg": "ink",
+      "heading": "The shelf: five skills",
+      "cards": [
+        {
+          "name": "frontend-design",
+          "role": "taste",
+          "desc": "one committed visual direction"
+        },
+        {
+          "name": "ui-ux-pro-max",
+          "role": "data",
+          "desc": "80 styles · 194 palettes · 74 font pairings"
+        },
+        {
+          "name": "design-taste-frontend",
+          "role": "verifier",
+          "desc": "5 widths · 145 checks · JSON report"
+        },
+        {
+          "name": "hallmark",
+          "role": "verifier",
+          "desc": "90 gates · sloplint runner"
+        },
+        {
+          "name": "readme-skill",
+          "role": "narrator",
+          "desc": "reads the repo before it writes"
+        }
+      ],
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": null
+    },
+    {
+      "id": "s4-verifiers",
+      "narration": "The verifiers are what make it worth trusting. Design taste frontend photographs a page at five widths and scores it against one hundred forty-five checks. Hallmark runs ninety gates against generated U I defaults.",
+      "template": "verifier",
+      "bg": "paper",
+      "heading": "Verifiers, not vibes",
+      "left": {
+        "name": "design-taste-frontend",
+        "checks": "145 checks · 5 viewport widths",
+        "detail": "consistency.mjs writes a JSON report with a screenshot beside each finding"
+      },
+      "right": {
+        "name": "hallmark",
+        "checks": "90 gates · 26 finish checks",
+        "detail": "sloplint.mjs fails what drifts from the house rules"
+      },
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": null
+    },
+    {
+      "id": "s5-install",
+      "narration": "Install is one command. Every skill ships with a self-contained H T M L demo you can open in a browser.",
+      "template": "install",
+      "bg": "ink",
+      "heading": "One command, five skills",
+      "cmd": "npx skills add haojun-mah/frontend-skills --all",
+      "sub": "each skill ships a browser-ready demo",
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": null
+    },
+    {
+      "id": "s6-outro",
+      "narration": "Taste with a floor. A floor with taste. Frontend skills: the shelf that checks its own output.",
+      "template": "title",
+      "bg": "paper",
+      "title": "Taste with a floor.",
+      "subtitle": "A floor with taste.",
+      "footer": "github.com/haojun-mah/frontend-skills",
+      "kicker": null
+    }
+  ]
+}
