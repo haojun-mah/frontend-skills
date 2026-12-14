@@ -86,7 +86,7 @@ Every demo is self-contained HTML in [`demo/`](demo/). Click through, or look at
 
 - **Skylark** shows `frontend-design` committing to one look (warm paper, ink navy, a single coral signal) instead of a default gradient hero.
 - **Ledger** runs the design-system search in `ui-ux-pro-max` for a data-dense dashboard. The page is built from the palette and the Fira Sans with Fira Code pairing it returned.
-- **Kolin** is built on the `design-taste-frontend` assets folder itself: its `assets/` is byte-identical to the skill's, plus `starter.html`. The page is the skill's layout system running on real product copy. The skill's own checker still finds 14 FAIL and 28 WARN across five widths, so this demo is a build with findings, not a clean pass.
+- **Kolin** is built on the `design-taste-frontend` assets folder itself: its `assets/` is byte-identical to the skill's, plus `starter.html`. The page is the skill's layout system running on real product copy. The skill's own checker still finds 13 or 14 FAIL and 28 WARN across five widths, so this demo is a build with findings, not a clean pass.
 - **Hallmark's** before and after is one landing page going from 47 gate failures to zero. Both halves are in the folder, and `node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html` still prints 47 FAIL and `after.html` still prints clean.
 - **tocsmith** is a real Markdown table-of-contents CLI with eight tests. Its README was written by `readme-skill`, then rendered the way GitHub renders it: the screenshot is the check. That run is why the hero text is dark and the badges share one line. [How it was checked](demo/5-readme-skill-tocsmith/notes.md).
 - **The 69.6s cut** is this shelf describing itself: six HTML scenes, six narrations from `qwen3-tts`, one ffmpeg timeline. It was filmed when the shelf had five skills, so the cards scene lists five and the narration says five. The demo page calls that out rather than pretending otherwise. It carries three keyframes from the finished file, a 3 second GIF of the push-in, and the rubric that took it from 23/30 to 27/30. The 8.6MB video is not in the repo; the frames and the spec that produced it are.
@@ -101,6 +101,8 @@ Both verifiers run against it, and the numbers below are from a full-width run o
 
 - Hallmark `sloplint.mjs`: **0 FAIL**, 11 REFLEX, 11 WARN, 34 NOTE. The render tier (`sloplint-render.mjs`) additionally needs puppeteer, which is not installed here, so those checks did not run.
 - Taste `consistency.mjs`: **46 FAIL**, 33 WARN across the five widths.
+
+Read those as measurements, not scores. A second run of the taste checker on the same commit, on another machine, came back 35 FAIL and 38 WARN with the same kinds of finding, and the Kolin numbers below move by a finding between runs too. Several checks time text and paint, so the count shifts with the fonts, the Chromium and the machine. What does not shift is the substance: the page is not clean, and the failures are the layout ones listed next.
 
 The failures are layout findings, not noise. The shelf runs taller than one screen. The install section has no visual and leaves 58% of itself empty at 1440. Three card panels spill past the card they sit on. The linked demo cards do not answer the pointer, and body text over the hero picture reads 1.7:1 at its worst. Fixing those is a separate change to `index.html`, not a README change.
 
