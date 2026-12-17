@@ -2,3 +2,5 @@
 node_modules/
 .taste-skill/
 .hallmark/
+
+__pycache__/

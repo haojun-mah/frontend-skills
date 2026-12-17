@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frontend Skills, social card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffffff; --ink:#0a0a0a; --accent:#d92b21; --muted:#6b6b6b; --rule:#e4e4e4; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:1280px; height:640px; background:var(--bg); color:var(--ink); font-family:"Schibsted Grotesk", system-ui, -apple-system, sans-serif; overflow:hidden; }
+  .card { position:relative; width:1280px; height:640px; padding:72px 80px; display:flex; flex-direction:column; }
+  .mark { width:72px; height:72px; border-radius:16px; background:var(--ink); display:grid; align-content:center; gap:6px; padding:0 15px; }
+  .mark i { display:block; height:9px; background:#fff; }
+  .mark i.short { width:62%; background:var(--accent); }
+  .name { margin-top:22px; font-size:26px; font-weight:700; letter-spacing:-0.01em; }
+  h1 { margin:26px 0 0; font-size:92px; line-height:0.98; font-weight:700; letter-spacing:-0.035em; }
+  .tag { margin:22px 0 0; font-size:27px; color:var(--muted); max-width:900px; line-height:1.3; }
+  ul { list-style:none; margin:auto 0 0; padding:22px 0 0; border-top:2px solid var(--rule); display:flex; gap:34px; font-size:19px; font-weight:700; }
+  ul li::before { content:""; display:inline-block; width:9px; height:9px; background:var(--accent); margin-right:10px; vertical-align:1px; }
+  .url { position:absolute; right:80px; top:74px; font:17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--muted); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark" aria-hidden="true"><i></i><i class="short"></i><i></i></div>
+  <div class="name">Frontend Skills</div>
+  <h1>Six agent skills.<br>Two verifiers.</h1>
+  <p class="tag">Two set the design direction, two check the finished page, one writes the README to match, one cuts the demo video.</p>
+  <div class="url">haojun-mah.github.io/frontend-skills</div>
+  <ul>
+    <li>frontend-design</li><li>ui-ux-pro-max</li><li>design-taste-frontend</li><li>hallmark</li><li>readme-skill</li><li>video-demo</li>
+  </ul>
+</main>
+</body>
+</html>

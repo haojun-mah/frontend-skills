@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tocsmith icon">
+  <title>tocsmith icon</title>
+  <rect width="64" height="64" rx="14" fill="#16283c"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#333c4a" stroke-width="1.5"/>
+  <circle cx="15.5" cy="19.5" r="3.2" fill="#2f9e6e"/>
+  <rect x="23" y="17" width="28" height="5" rx="2.5" fill="#ffffff"/>
+  <circle cx="15.5" cy="30.5" r="3.2" fill="#2f9e6e"/>
+  <rect x="23" y="28" width="21" height="5" rx="2.5" fill="#ffffff"/>
+  <circle cx="15.5" cy="41.5" r="3.2" fill="#2f9e6e"/>
+  <rect x="23" y="39" width="14" height="5" rx="2.5" fill="#ffffff"/>
+  <path d="M44 44.5h9m-4.5-4.5 4.5 4.5-4.5 4.5" fill="none" stroke="#2f9e6e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

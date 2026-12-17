@@ -7,16 +7,16 @@ source file, so the demo ships the render and the screenshot together.
     python3 render.py            # writes rendered.html, first-screen.png and the card shot
 
 The card shot (../../shots/demo-5.jpg) is generated here on purpose. It was made by
-hand once and went stale for three commits, still advertising the hero defects the
-README had already fixed, so the step belongs in the pipeline that regenerates it.
+hand once and went stale for three commits, still advertising defects the README had
+already fixed, so the step belongs in the pipeline that regenerates it.
 
 GitHub's own Markdown API does the conversion (no local Markdown engine, no theme
-guesses). The hero SVG is fetched once and inlined with its fadeIn animation removed,
-because a cross-origin <img> fades in on every load and a screenshot would catch it
-half transparent.
+guesses). The brand mark and run button are local SVGs referenced from the README
+itself, so nothing cross-origin fades in and no post-processing of the HTML is
+needed. Chromium screenshots the rendered page at 1280x860 for first-screen.png,
+then ffmpeg crops a 960x800 card from a 1000px-wide render for shots/demo-5.jpg.
 """
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -61,7 +61,6 @@ body {{ margin:0; background:#d8dbe0; font-family:-apple-system,BlinkMacSystemFo
 .markdown-body img {{ max-width:100%; }}
 .markdown-body td {{ vertical-align:top; }}
 .markdown-body td h3 {{ margin:0 0 .4em; border:0; }}
-.hero-frozen svg {{ display:block; width:100%; height:auto; }}
 </style>
 </head>
 <body>
@@ -86,21 +85,6 @@ def gfm(markdown: str) -> str:
         headers={"Content-Type": "application/json", "User-Agent": "readme-skill-demo"},
     )
     return urllib.request.urlopen(request, timeout=30).read().decode()
-
-
-def freeze_hero(html: str) -> str:
-    """Inline the capsule-render hero so its fadeIn cannot blank a screenshot."""
-    match = re.search(r'<img[^>]*data-canonical-src="(https://capsule-render[^"]+)"[^>]*>', html)
-    if not match:
-        match = re.search(r'<img[^>]*src="(https://capsule-render[^"]+)"[^>]*>', html)
-    if not match:
-        print("no capsule-render hero found, leaving html as it is", file=sys.stderr)
-        return html
-
-    source = match.group(1).replace("&amp;", "&")
-    svg = urllib.request.urlopen(source, timeout=30).read().decode()
-    svg = re.sub(r"animation:[^;]+;", "", svg)
-    return html.replace(match.group(0), '<div class="hero-frozen">' + svg + "</div>")
 
 
 def screenshot(html: Path, out: Path) -> bool:
@@ -155,7 +139,7 @@ def card_shot(html: Path, out: Path) -> bool:
 
 
 def main() -> int:
-    body = freeze_hero(gfm(README.read_text(encoding="utf-8")))
+    body = gfm(README.read_text(encoding="utf-8"))
     OUT.write_text(
         SHELL.format(title="tocsmith README, first screen", body=body),
         encoding="utf-8",

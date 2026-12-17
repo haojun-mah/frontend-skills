@@ -25,7 +25,6 @@ body { margin:0; background:#d8dbe0; font-family:-apple-system,BlinkMacSystemFon
 .markdown-body img { max-width:100%; }
 .markdown-body td { vertical-align:top; }
 .markdown-body td h3 { margin:0 0 .4em; border:0; }
-.hero-frozen svg { display:block; width:100%; height:auto; }
 </style>
 </head>
 <body>
@@ -35,59 +34,20 @@ body { margin:0; background:#d8dbe0; font-family:-apple-system,BlinkMacSystemFon
 <span class="url">github.com/tocsmith/tocsmith &middot; README.md, rendered as a reader sees it</span>
 </div>
 <article class="markdown-body">
+<p align="center">
+  <themed-picture data-catalyst-inline="true"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
+    <img src="brand/icon.svg" width="64" height="64" alt="tocsmith icon">
+  </picture></themed-picture>
+</p>
 <h1 align="center">tocsmith</h1>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/88d05af8cb6833500ab82e03a6c7e78ca1edb3e6cc87b5bc04a4c2681220fdef/68747470733a2f2f63617073756c652d72656e6465722e76657263656c2e6170702f6170693f747970653d776176696e6726636f6c6f723d6772616469656e7426637573746f6d436f6c6f724c6973743d322c33266865696768743d31313026646573633d5461626c65732532306f66253230636f6e74656e7473253230666f722532304d61726b646f776e253243253230616e63686f726564253230746865253230776179253230476974487562253230616e63686f72732532307468656d2664657363416c69676e593d343626666f6e74436f6c6f723d306431623261"><div class="hero-frozen">
-      <svg
-        width="854"
-        height="110"
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        style="z-index:1;position:relative"
-        viewBox="0 0 854 110"
-      >
-        <style>
-      .text {   font-size: 70px;   font-weight: 700;   font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;  } .desc {   font-size: 20px;   font-weight: 500;   font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;  } 
-      .text, .desc {     } @keyframes fadeIn {   from {     opacity: 0;   }   to {     opacity: 1;   }  } 
-    </style>
-        <defs>
-              <linearGradient id="linear" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#c2e59c"/><stop offset="100%" stop-color="#64b3f4"/>
-              </linearGradient>
-            </defs>
-        
-      <g transform="translate(427, 55) scale(1, 1) translate(-427, -55)">
-        <path d="" fill="url(#linear)" opacity="0.4" >
-          <animate
-              attributeName="d"
-              dur="20s"
-              repeatCount="indefinite"
-              keyTimes="0;0.333;0.667;1"
-              calcmod="spline"
-              keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
-              begin="0s"
-              values="M0 0L 0 30Q 213.5 70 427 40T 854 65L 854 0 Z;M0 0L 0 55Q 213.5 70 427 50T 854 40L 854 0 Z;M0 0L 0 75Q 213.5 45 427 75T 854 40L 854 0 Z;M0 0L 0 30Q 213.5 70 427 40T 854 65L 854 0 Z">
-          </animate>
-        </path>
-        <path d="" fill="url(#linear)" opacity="0.4" >
-          <animate
-            attributeName="d"
-            dur="20s"
-            repeatCount="indefinite"
-            keyTimes="0;0.333;0.667;1"
-            calcmod="spline"
-            keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
-            begin="-10s"
-            values="M0 0L 0 45Q 213.5 90 427 60T 854 70L 854 0 Z;M0 0L 0 60Q 213.5 30 427 30T 854 50L 854 0 Z;M0 0L 0 55Q 213.5 35 427 60T 854 75L 854 0 Z;M0 0L 0 45Q 213.5 90 427 60T 854 70L 854 0 Z">
-          </animate>
-        </path>
-      </g>
-         
-        <text text-anchor="middle" dominant-baseline="middle" x="50%" y="46%" class="desc" style="fill:#0d1b2a;">Tables of contents for Markdown, anchored the way GitHub anchors them</text>
-      </svg>
-    </div></a></p>
 <div align="center">
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/929fc4d38740c95d7035a964dc0bf14576d05497689119a661ede7416e2dd976/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f74657374732d3825323070617373696e672d316234333332"><img src="https://camo.githubusercontent.com/929fc4d38740c95d7035a964dc0bf14576d05497689119a661ede7416e2dd976/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f74657374732d3825323070617373696e672d316234333332" alt="tests" data-canonical-src="https://img.shields.io/badge/tests-8%20passing-1b4332" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/75a1bc4036786c2de1e1460c478fb4dce5347a1b04bb0af109e09ed505d711d5/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6e6f64652d323025323025374325323032322d306431623261"><img src="https://camo.githubusercontent.com/75a1bc4036786c2de1e1460c478fb4dce5347a1b04bb0af109e09ed505d711d5/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6e6f64652d323025323025374325323032322d306431623261" alt="node" data-canonical-src="https://img.shields.io/badge/node-20%20%7C%2022-0d1b2a" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/79d88368299bcab92669f9a073dbe304669e2272a52b589bf2ed380ac05f51be/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d306431623261"><img src="https://camo.githubusercontent.com/79d88368299bcab92669f9a073dbe304669e2272a52b589bf2ed380ac05f51be/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d306431623261" alt="license" data-canonical-src="https://img.shields.io/badge/license-MIT-0d1b2a" style="max-width: 100%;"></a></p>
 <p><strong>Read the whole file, or jump. tocsmith builds the table of contents and gets the anchors right.</strong></p>
+<p>A zero-dependency Markdown table-of-contents generator for Node 20 and newer.</p>
+<p>No dependencies · Node 20+ · 8 tests</p>
+<p><a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#project-health">Project health</a> · <a href="#license">License</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/929fc4d38740c95d7035a964dc0bf14576d05497689119a661ede7416e2dd976/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f74657374732d3825323070617373696e672d316234333332"><img src="https://camo.githubusercontent.com/929fc4d38740c95d7035a964dc0bf14576d05497689119a661ede7416e2dd976/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f74657374732d3825323070617373696e672d316234333332" alt="tests" data-canonical-src="https://img.shields.io/badge/tests-8%20passing-1b4332" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/75a1bc4036786c2de1e1460c478fb4dce5347a1b04bb0af109e09ed505d711d5/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6e6f64652d323025323025374325323032322d306431623261"><img src="https://camo.githubusercontent.com/75a1bc4036786c2de1e1460c478fb4dce5347a1b04bb0af109e09ed505d711d5/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6e6f64652d323025323025374325323032322d306431623261" alt="node" data-canonical-src="https://img.shields.io/badge/node-20%20%7C%2022-0d1b2a" style="max-width: 100%;"></a> <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/79d88368299bcab92669f9a073dbe304669e2272a52b589bf2ed380ac05f51be/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d306431623261"><img src="https://camo.githubusercontent.com/79d88368299bcab92669f9a073dbe304669e2272a52b589bf2ed380ac05f51be/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d306431623261" alt="license" data-canonical-src="https://img.shields.io/badge/license-MIT-0d1b2a" style="max-width: 100%;"></a></p>
+<p><a href="#quick-start"><img src="brand/button-run.svg" width="380" height="56" alt="Run tocsmith: node bin/tocsmith.js docs/guide.md" style="max-width: 100%; height: auto; max-height: 56px;"></a></p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">node bin/tocsmith.js docs/guide.md</pre></div>
 </div>
 <p>tocsmith reads a Markdown file, finds its ATX headings, and prints a linked list of them. It skips headings inside fenced code blocks, nests by level, and slugifies the way GitHub does, so <code class="notranslate">What is tocsmith?</code> becomes <code class="notranslate">#what-is-tocsmith</code> and the link lands.</p>
@@ -258,9 +218,7 @@ npm run lint</pre></div>
 <p>Issues and pull requests are welcome. A behavior change without a test is a change nobody can check, so add the test in the same commit.</p>
 <h2>License</h2>
 <p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
-<div align="center">
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/80672910498324cb5bc2b3d769d8f108914dbe8dcbbab6e3c0cb7945aa52997b/68747470733a2f2f63617073756c652d72656e6465722e76657263656c2e6170702f6170693f747970653d776176696e6726636f6c6f723d6772616469656e7426637573746f6d436f6c6f724c6973743d322c33266865696768743d3131302673656374696f6e3d666f6f746572"><img src="https://camo.githubusercontent.com/80672910498324cb5bc2b3d769d8f108914dbe8dcbbab6e3c0cb7945aa52997b/68747470733a2f2f63617073756c652d72656e6465722e76657263656c2e6170702f6170693f747970653d776176696e6726636f6c6f723d6772616469656e7426637573746f6d436f6c6f724c6973743d322c33266865696768743d3131302673656374696f6e3d666f6f746572" width="100%" data-canonical-src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;customColorList=2,3&amp;height=110&amp;section=footer" style="max-width: 100%;"></a>
-</div>
+<p align="center">Built by tocsmith contributors · <a href="LICENSE">MIT</a></p>
 </article>
 </div>
 </body>

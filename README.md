@@ -1,12 +1,37 @@
 <div align="center">
 
-<h1>Frontend Skills</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
+  <img src="brand/icon.svg" width="64" height="64" alt="Frontend Skills icon">
+</picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=110&desc=Taste%2C%20design%20data%2C%20two%20verifiers%2C%20one%20narrator%2C%20one%20compositor&descAlignY=46&fontColor=0d1b2a" width="100%" />
+<h1 align="center">Frontend Skills</h1>
+
+**Six agent skills for frontend, UI and documentation work, each proven by a demo it built.**
+
+Claude Code, Cursor, Codex, Pi or any agent that reads `SKILL.md`
+
+No build step · One command per skill · Every skill ships a demo
+
+<p>
+  <a href="https://haojun-mah.github.io/frontend-skills/"><b>Website</b></a> ·
+  <a href="#the-shelf">The shelf</a> ·
+  <a href="#the-demos">The demos</a> ·
+  <a href="#how-the-shelf-fits-together">How it fits</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#docs">Docs</a> ·
+  <a href="#credits">Credits</a>
+</p>
 
 [![GitHub last commit](https://img.shields.io/github/last-commit/haojun-mah/frontend-skills?style=flat&logo=github)](https://github.com/haojun-mah/frontend-skills/commits) [![GitHub Repo stars](https://img.shields.io/github/stars/haojun-mah/frontend-skills?style=flat&logo=github)](https://github.com/haojun-mah/frontend-skills/stargazers) [![GitHub forks](https://img.shields.io/github/forks/haojun-mah/frontend-skills?style=flat&logo=github)](https://github.com/haojun-mah/frontend-skills/network/members)
 
-**Six skills you install into an agent. Two set the design direction, two check the finished page, one writes the README to match, one cuts the demo video.**
+<p>
+  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="Install the shelf: npx skills add haojun-mah/frontend-skills --all"></a>
+  &nbsp;
+  <a href="#the-demos"><img src="brand/button-demos.svg" height="56" alt="Open the demos"></a>
+</p>
+
+**Two set the design direction, two check the finished page, one writes the README to match, one cuts the demo video.**
 
 ```bash
 npx skills add haojun-mah/frontend-skills --all
@@ -16,9 +41,9 @@ npx skills add haojun-mah/frontend-skills --all
 
 Most frontend agent skills fail one of two ways: taste with no floor, or a floor with no taste. This shelf carries one of each kind. A taste skill and a design data skill set the direction. Two verifiers check the finished page and fail what drifts. A narrator checks a repo before it writes the page describing it. A compositor turns the same shelf into a narrated 1080p demo. Each skill ships with a demo you can open in a browser from this repo. Nothing here is a framework or a package you import; they are instructions and scripts an agent reads.
 
-**Jump to:** [the demos](#the-demos-one-per-skill) (open any of them in a browser), [the shelf](#the-shelf), [the live site](#the-live-site), [quick start](#quick-start), [structure](#project-structure), [credits](#credits).
-
 ---
+
+**Contents:** [The shelf](#the-shelf) · [The demos](#the-demos) · [Quick start](#quick-start) · [How the shelf fits together](#how-the-shelf-fits-together) · [Project health](#project-health) · [What was measured](#what-was-measured) · [Non-goals](#non-goals) · [Docs](#docs) · [License](#license) · [Credits](#credits)
 
 ## The shelf
 
@@ -26,41 +51,41 @@ Most frontend agent skills fail one of two ways: taste with no floor, or a floor
 <tr>
 <td width="50%" valign="top">
 
-### [frontend-design](skills/frontend-design/): taste
+### [frontend-design](skills/frontend-design/SKILL.md): taste
 Anthropic's skill for one committed visual direction per page. It names five defaults that models reach for, then asks for a direction the brief earned: warm cream with a serif, an acid accent on near-black, broadsheet rules, the SaaS card kit, template chrome.
 
 </td>
 <td width="50%" valign="top">
 
-### [ui-ux-pro-max](skills/ui-ux-pro-max/): data
-A searchable design system, queried through `scripts/search.py` instead of guessed at: 80 styles (51 of them active), 194 product palettes, 74 font pairings, 141 UX guidelines, 105 icons, 25 chart types, 20 motion presets, 23 stacks.
+### [ui-ux-pro-max](skills/ui-ux-pro-max/SKILL.md): data
+A searchable design system, queried through `scripts/search.py` instead of guessed at: 89 styles, 194 product palettes, 74 font pairings, 141 UX guidelines, 105 icons, 25 chart types, 20 motion presets, 23 stacks.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [design-taste-frontend](skills/design-taste-frontend/): verifier
-Nine house rules, 22 reference files, and `consistency.mjs`. That runner photographs a page at five widths, scores it against 145 checks, and writes a JSON report plus a screenshot beside each finding it can frame.
+### [design-taste-frontend](skills/design-taste-frontend/SKILL.md): verifier
+Nine house rules, 22 reference files, and `consistency.mjs`. That runner photographs a page at several widths, reports findings on 43 checks, and writes a JSON report plus a screenshot beside each finding it can frame.
 
 </td>
 <td width="50%" valign="top">
 
-### [hallmark](skills/hallmark/): verifier
-A hard floor against generated-UI defaults: 90 gates in six groups, 26 finish checks, a lint runner (`sloplint.mjs`) and a render check.
+### [hallmark](skills/hallmark/SKILL.md): verifier
+A hard floor against generated-UI defaults: 90 gates in six groups (39 Floor, 50 Reflex, 1 Ledger), 26 finish checks, a lint runner (`sloplint.mjs`) and a render check.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [readme-skill](skills/readme-skill/): narrator
-Reads the repo before it writes. Six phases: scan, personality, interview, compose, resolve every link, then a human language pass. An evidence ledger pins each claim to a manifest, a script or a CI file. An API drift pass checks documented commands against the real exports. Eighteen critical rules cover what a README usually gets wrong. Its demo, [tocsmith](demo/5-readme-skill-tocsmith/), is a real CLI with the README this skill wrote and the render that checked it.
+### [readme-skill](skills/readme-skill/SKILL.md): narrator
+Reads the repo before it writes. Six phases: scan, personality, interview, compose, resolve every link, then a human language pass. An evidence ledger pins each claim to a manifest, a script or a CI file. An API drift pass checks documented commands against the real exports. Twenty-three critical rules cover what a README usually gets wrong. Its demo, [tocsmith](demo/5-readme-skill-tocsmith/), is a real CLI with the README this skill wrote and the render that checked it.
 
 </td>
 <td width="50%" valign="top">
 
-### [video-demo](skills/video-demo/): compositor
+### [video-demo](skills/video-demo/SKILL.md): compositor
 Builds a 45 to 90 second 1080p demo without a text-to-video model. A scene spec renders HTML frames through playwright, and SoCLaaS narrates each scene. Then `assemble.js` cuts them with pairwise crossfades, a 4 percent push-in and `loudnorm` to -16 LUFS. One critique pass scores six criteria and fixes what it finds. Its demo, [the shelf's own cut](demo/6-video-demo/), went 23/30 to 27/30 in that pass. The cut was filmed before this skill joined the repo, so its shelf scene still says five skills; the demo page says so.
 
 </td>
@@ -71,40 +96,31 @@ The verifiers are what make the shelf worth trusting. A skill that claims taste 
 
 ---
 
-## The demos, one per skill
+## The demos
 
 Every demo is self-contained HTML in [`demo/`](demo/). Click through, or look at the screenshot first.
 
-| Demo | Built by | Screenshot |
-|---|---|---|
-| [Skylark: dawn birdwatching alerts](demo/1-frontend-design-skylark.html) | frontend-design | [![Skylark](shots/demo-1.jpg)](demo/1-frontend-design-skylark.html) |
-| [Ledger: billing dashboard](demo/2-ui-ux-pro-max-ledger.html) | ui-ux-pro-max | [![Ledger](shots/demo-2.jpg)](demo/2-ui-ux-pro-max-ledger.html) |
-| [Kolin: enamel kettle product page](demo/3-taste-kolin/index.html) | design-taste-frontend | [![Kolin](shots/demo-3.jpg)](demo/3-taste-kolin/index.html) |
-| [Hallmark before and after: 47 failures to 0](demo/4-hallmark-before-after/index.html) | hallmark | [![Hallmark](shots/demo-4.jpg)](demo/4-hallmark-before-after/index.html) |
-| [tocsmith: a CLI README](demo/5-readme-skill-tocsmith/rendered.html) | readme-skill | [![tocsmith](shots/demo-5.jpg)](demo/5-readme-skill-tocsmith/rendered.html) |
-| [A 69.6s cut of this shelf](demo/6-video-demo/index.html) | video-demo | [![Video demo](shots/demo-6.jpg)](demo/6-video-demo/index.html) |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="demo/1-frontend-design-skylark.html"><img src="shots/demo-1.jpg" alt="Skylark landing page: warm paper ground, ink navy serif headline reading Half the birds pass over at night, a dark call-to-action button, and two small orange bar charts of bird passages on the right"></a><br><sub><code>demo/1-frontend-design-skylark.html</code> · dawn birdwatching alerts, one committed look</sub></td>
+<td width="50%" valign="top"><a href="demo/2-ui-ux-pro-max-ledger.html"><img src="shots/demo-2.jpg" alt="Ledger billing dashboard: blue sidebar with Overview, Invoices, Customers, a row of four stat cards, a net volume line chart rising to 112,839, and a recent invoices table"></a><br><sub><code>demo/2-ui-ux-pro-max-ledger.html</code> · billing dashboard from the design data search</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="demo/3-taste-kolin/index.html"><img src="shots/demo-3.jpg" alt="Kolin kettle product page: a fixed top nav, a large headline fading over a colour photograph of a glass pour-over kettle and a dark gooseneck kettle on a kitchen counter"></a><br><sub><code>demo/3-taste-kolin/index.html</code> · enamel kettle page on the skill's own assets</sub></td>
+<td width="50%" valign="top"><a href="demo/4-hallmark-before-after/index.html"><img src="shots/demo-4.jpg" alt="Hallmark before and after page: title One page, before and after the audit, two buttons to open each half, and side-by-side screenshots of a purple gradient hero and a clean editorial page"></a><br><sub><code>node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html</code></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="demo/5-readme-skill-tocsmith/rendered.html"><img src="shots/demo-5.jpg" alt="The tocsmith README rendered as GitHub shows it: a project icon above the tocsmith title, a bold pitch line, one row of three badges, and the run command with the quick start section"></a><br><sub><code>cd demo/5-readme-skill-tocsmith &amp;&amp; python3 render.py</code></sub></td>
+<td width="50%" valign="top"><a href="demo/6-video-demo/index.html"><img src="shots/demo-6.jpg" alt="The video demo page: a dark navy title screen reading The shelf: five skills with five outlined cards for taste, data, verifier, verifier and narrator, and a footer line"></a><br><sub><code>demo/6-video-demo/index.html</code> · a 69.6s narrated cut of this shelf</sub></td>
+</tr>
+</table>
 
 - **Skylark** shows `frontend-design` committing to one look (warm paper, ink navy, a single coral signal) instead of a default gradient hero.
 - **Ledger** runs the design-system search in `ui-ux-pro-max` for a data-dense dashboard. The page is built from the palette and the Fira Sans with Fira Code pairing it returned.
-- **Kolin** is built on the `design-taste-frontend` assets folder itself: its `assets/` is byte-identical to the skill's, plus `starter.html`. The page is the skill's layout system running on real product copy. The skill's own checker still finds 13 or 14 FAIL and 28 WARN across five widths, so this demo is a build with findings, not a clean pass.
+- **Kolin** is built on the `design-taste-frontend` assets folder itself: its `assets/` is byte-identical to the skill's, plus `starter.html`. The page is the skill's layout system running on real product copy. The skill's own checker still finds findings on it, so this demo is a build with findings, not a clean pass.
 - **Hallmark's** before and after is one landing page going from 47 gate failures to zero. Both halves are in the folder, and `node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html` still prints 47 FAIL and `after.html` still prints clean.
-- **tocsmith** is a real Markdown table-of-contents CLI with eight tests. Its README was written by `readme-skill`, then rendered the way GitHub renders it: the screenshot is the check. That run is why the hero text is dark and the badges share one line. [How it was checked](demo/5-readme-skill-tocsmith/notes.md).
+- **tocsmith** is a real Markdown table-of-contents CLI with eight tests. Its README was written by `readme-skill`, then rendered the way GitHub renders it: the screenshot is the check. The README leads with the project's own icon above the title, one badge row, and the run command above the fold. [How it was checked](demo/5-readme-skill-tocsmith/notes.md).
 - **The 69.6s cut** is this shelf describing itself: six HTML scenes, six narrations from `qwen3-tts`, one ffmpeg timeline. It was filmed when the shelf had five skills, so the cards scene lists five and the narration says five. The demo page calls that out rather than pretending otherwise. It carries three keyframes from the finished file, a 3 second GIF of the push-in, and the rubric that took it from 23/30 to 27/30. The 8.6MB video is not in the repo; the frames and the spec that produced it are.
-
----
-
-## The live site
-
-One static page with no build step, published at [haojun-mah.github.io/frontend-skills](https://haojun-mah.github.io/frontend-skills/). It was built with the same shelf it presents: the layout system, palette and type come from `design-taste-frontend`.
-
-Both verifiers run against it, and the numbers below are from a full-width run on this commit (1440, 1024, 820, 768, 390):
-
-- Hallmark `sloplint.mjs`: **0 FAIL**, 11 REFLEX, 11 WARN, 34 NOTE. The render tier (`sloplint-render.mjs`) additionally needs puppeteer, which is not installed here, so those checks did not run.
-- Taste `consistency.mjs`: **46 FAIL**, 33 WARN across the five widths.
-
-Read those as measurements, not scores. A second run of the taste checker on the same commit, on another machine, came back 35 FAIL and 38 WARN with the same kinds of finding, and the Kolin numbers below move by a finding between runs too. Several checks time text and paint, so the count shifts with the fonts, the Chromium and the machine. What does not shift is the substance: the page is not clean, and the failures are the layout ones listed next.
-
-The failures are layout findings, not noise. The shelf runs taller than one screen. The install section has no visual and leaves 58% of itself empty at 1440. Three card panels spill past the card they sit on. The linked demo cards do not answer the pointer, and body text over the hero picture reads 1.7:1 at its worst. Fixing those is a separate change to `index.html`, not a README change.
 
 ---
 
@@ -146,34 +162,76 @@ Each folder in [`skills/`](skills/) is self-contained and needs no install step.
 
 ---
 
-## Project structure
+## How the shelf fits together
 
+```mermaid
+flowchart LR
+  A["frontend-design<br/>taste"] -->|direction| C
+  B["ui-ux-pro-max<br/>design data"] -->|palette, type, layout| C
+  C["Page build<br/>HTML, CSS"] -->|the finished page| D
+  C -->|the same page| E
+  D["design-taste-frontend<br/>verifier: house rules + consistency runner"] -->|findings| F["A page worth shipping"]
+  E["hallmark<br/>verifier: 90 gates"] -->|findings| F
+  R["Repo source<br/>manifest, tests, CI"] -->|read first| G["readme-skill<br/>narrator: evidence ledger"]
+  G -->|the README| H["video-demo<br/>compositor: scenes, TTS, ffmpeg"]
+  H -->|the 1080p cut| I["Demo you can open"]
 ```
-📦 frontend-skills
-├── 📂 skills/
-│   ├── 📂 frontend-design/         # taste, from Anthropic
-│   ├── 📂 ui-ux-pro-max/           # searchable design data
-│   ├── 📂 design-taste-frontend/   # verifier: house rules + consistency runner
-│   ├── 📂 hallmark/                # verifier: 90 gates + sloplint
-│   ├── 📂 readme-skill/            # narrator: evidence ledger, then the README
-│   └── 📂 video-demo/              # compositor: scenes, frames, TTS, ffmpeg cut
-├── 📂 demo/                        # one self-contained demo per skill
-│   ├── 📄 1-frontend-design-skylark.html
-│   ├── 📄 2-ui-ux-pro-max-ledger.html
-│   ├── 📂 3-taste-kolin/           # the kettle page, on the skill's own assets
-│   ├── 📂 4-hallmark-before-after/ # one page, 47 failures, then zero
-│   ├── 📂 5-readme-skill-tocsmith/ # a real CLI, its README, and render.py
-│   └── 📂 6-video-demo/            # the cut, its keyframes, its rubric
-├── 📂 shots/                       # the six demo screenshots above
-├── 📂 assets/                      # site design tokens, layout, motion
-├── 📂 img/                         # hero photograph and credits.json
-├── 📄 index.html                   # the showcase site (GitHub Pages)
-├── 📄 favicon.svg
-├── 📄 share.jpg
-└── 📄 README.md
-```
+
+The two direction skills run first and set what the page is. The two verifiers then read the built page independently and report what drifted; a page that passes both is worth writing up. `readme-skill` reads the repo it is describing before it writes the README, and `video-demo` turns that material into a narrated cut. Every arrow is a hand-off in the workflow, not an import: each skill is its own folder.
+
+Six folders sit at the root: `skills/`, `demo/`, `shots/`, `brand/`, `assets/` and `img/`. Each demo in `demo/` maps to one skill folder, and each shot in `shots/` is the first screen of one demo. `index.html` is a static page with no build step that links them all.
+
+## Project health
+
+| Category | Status | Score |
+|:---------|:------:|------:|
+| Tests | ████████████░░░░░░░░ | 60% |
+| CI/CD | ████████████░░░░░░░░ | 60% |
+| Type safety | ░░░░░░░░░░░░░░░░░░░░ | 0% |
+| Documentation | ████████████████░░░░ | 80% |
+| Coverage | ░░░░░░░░░░░░░░░░░░░░ | 0% |
+
+> **Overall: 40%.** Each category averages its scoring rules: Tests (files exist, tests run in CI, fewer than 10 files) 60%, CI/CD (workflow exists and runs on push, no deploy step) 60%, Documentation 80%, type safety and coverage 0. Six test files exist (8 tocsmith tests plus 5 Hallmark `node:test` files). `.github/workflows/ci.yml` runs the five Hallmark suites on Node 22 for pushes and pull requests; a second workflow in `demo/5-readme-skill-tocsmith/.github/workflows/ci.yml` covers tocsmith. The repo has no root package or build script, no type checker config and no coverage config. Every skill has a `SKILL.md`.
 
 ---
+
+## What was measured
+
+| Result | Measurement |
+|---|---|
+| Hallmark on this site | **0 FAIL**, 11 REFLEX, 11 WARN, 34 NOTE on `index.html` by `node skills/hallmark/scripts/sloplint.mjs index.html`; the optional render tier did not run because puppeteer is not installed here |
+| Hallmark demo, before and after | **47 FAIL**, 1 REFLEX, 7 WARN on `before.html` to clean (0 FAIL, 0 REFLEX, 0 WARN) on `after.html` by `sloplint.mjs` |
+| tocsmith demo | **8** tests pass, 0 fail (`cd demo/5-readme-skill-tocsmith && node --test`) |
+| tocsmith README audit | **PASSED**, no prose dashes, every relative link and heading anchor resolves (`./demo/5-readme-skill-tocsmith/audit.sh README.md`) |
+| Video cut rubric | **23/30** to **27/30** across two critique passes, per [`skills/video-demo/example/rubric.md`](skills/video-demo/example/rubric.md) |
+
+The first four rows were re-run in this pass. Several checks time text and paint, so a count can move with the fonts, the Chromium and the machine. Read these as measurements, not scores.
+
+## Non-goals
+
+- No root package or build script. The repo is a set of skill folders plus a static site. Root CI is one workflow, `.github/workflows/ci.yml`, and it runs the Hallmark test suites only.
+- The 69.6s video file is not committed. Only three keyframes, a 3s GIF and the rubric are.
+- `shots/demo-1.jpg` to `demo-4.jpg` and `demo-6.jpg` have no committed script that regenerates them. Only `shots/demo-5.jpg` is regenerated by `render.py`.
+
+## Docs
+
+| File | What it covers |
+|---|---|
+| [`skills/frontend-design/SKILL.md`](skills/frontend-design/SKILL.md) | Taste: one committed visual direction per page, and the five defaults to avoid |
+| [`skills/ui-ux-pro-max/SKILL.md`](skills/ui-ux-pro-max/SKILL.md) | Searchable design data: styles, palettes, font pairings, UX guidelines |
+| [`skills/design-taste-frontend/SKILL.md`](skills/design-taste-frontend/SKILL.md) | Verifier: house rules and the `consistency.mjs` runner |
+| [`skills/hallmark/SKILL.md`](skills/hallmark/SKILL.md) | Verifier: 90 gates and the `sloplint.mjs` lint runner |
+| [`skills/hallmark/references/gates.md`](skills/hallmark/references/gates.md) | All 90 gate rows, tiers, waivers and finish checks |
+| [`skills/readme-skill/SKILL.md`](skills/readme-skill/SKILL.md) · [§ Component specifications](skills/readme-skill/SKILL.md#component-specifications) | Narrator: six phases, evidence ledger, API drift pass, and the components to compose |
+| [`skills/video-demo/SKILL.md`](skills/video-demo/SKILL.md) | Compositor: scene spec, HTML frames, narration, ffmpeg assembly, rubric |
+| [`skills/video-demo/example/rubric.md`](skills/video-demo/example/rubric.md) | Both scoring passes on the reference cut |
+| [`demo/5-readme-skill-tocsmith/notes.md`](demo/5-readme-skill-tocsmith/notes.md) | How the tocsmith README was built and checked, and what the render caught |
+| [`demo/6-video-demo/index.html`](demo/6-video-demo/index.html) | The 69.6s cut: keyframes, GIF, and the rubric behind 23/30 to 27/30 |
+| [`index.html`](index.html) | The showcase site, published on GitHub Pages |
+
+## License
+
+There is no root `LICENSE` file. Per folder: `skills/frontend-design/LICENSE.txt` is Apache 2.0, `skills/hallmark/LICENSE` is MIT, and `demo/5-readme-skill-tocsmith/LICENSE` is MIT. `skills/ui-ux-pro-max`, `skills/design-taste-frontend`, `skills/readme-skill` and `skills/video-demo` ship no licence file in this repo, so check the upstream projects before you redistribute them.
 
 ## Credits
 
@@ -184,6 +242,11 @@ Each folder in [`skills/`](skills/) is self-contained and needs no install step.
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
+  <img src="brand/icon.svg" width="32" height="32" alt="Frontend Skills icon">
+</picture>
+
+Built with ❤️ by [Contributors](https://github.com/haojun-mah/frontend-skills/graphs/contributors)
 
 </div>
