@@ -66,7 +66,7 @@ A searchable design system, queried through `scripts/search.py` instead of guess
 <td width="50%" valign="top">
 
 ### [design-taste-frontend](skills/design-taste-frontend/SKILL.md): verifier
-Nine house rules, 22 reference files, and `consistency.mjs`. That runner photographs a page at several widths, reports findings on 44 checks, and writes a JSON report plus a screenshot beside each finding it can frame.
+Nine house rules, 22 reference files, and `consistency.mjs`. That runner photographs a page at several widths, reports findings on 43 checks, and writes a JSON report plus a screenshot beside each finding it can frame.
 
 </td>
 <td width="50%" valign="top">
