@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Frontend Skills: six agent skills on one shelf. frontend-design sets taste, ui-ux-pro-max brings design data, design-taste-frontend and hallmark verify the page, readme-skill narrates the README and video-demo composites the demo video.">
+  <title>Frontend Skills: six agent skills on one shelf</title>
+  <desc>frontend-design (taste), ui-ux-pro-max (data), design-taste-frontend (verifier), hallmark (verifier), readme-skill (narrator), video-demo (compositor).</desc>
+
+  <rect width="900" height="440" rx="18" fill="#ffffff"/>
+  <rect x="0.75" y="0.75" width="898.5" height="438.5" rx="17.25" fill="none" stroke="#e4e4e4" stroke-width="1.5"/>
+
+  <!-- masthead: mark and eyebrow on the left, repository slug on the right -->
+  <g transform="translate(40,28) scale(0.625)">
+    <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+    <rect x="14" y="14" width="36" height="8" fill="#ffffff"/>
+    <rect x="14" y="28" width="24" height="8" fill="#d92b21"/>
+    <rect x="14" y="42" width="36" height="8" fill="#ffffff"/>
+  </g>
+  <text x="92" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#6b6b6b">A CURATED SHELF OF AGENT SKILLS</text>
+  <text x="860" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#6b6b6b">haojun-mah/frontend-skills</text>
+
+  <!-- title and pitch -->
+  <text x="40" y="142" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#0a0a0a">Frontend Skills</text>
+  <text x="40" y="174" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#3f3f3f">Six agent skills for frontend, UI and documentation work.</text>
+  <text x="40" y="197" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#3f3f3f">Two set direction, two verify, one narrates the README, one cuts the video.</text>
+
+  <!-- mark motif: the icon's three bars, enlarged -->
+  <rect x="620" y="100" width="240" height="26" fill="#0a0a0a"/>
+  <rect x="620" y="132" width="160" height="26" fill="#d92b21"/>
+  <rect x="620" y="164" width="240" height="26" fill="#0a0a0a"/>
+
+  <line x1="40" y1="222" x2="860" y2="222" stroke="#e4e4e4" stroke-width="1.5"/>
+
+  <!-- the shelf: six skills on two shelves, three equal tiles per shelf -->
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <g transform="translate(40,240)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">TASTE</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">01</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">frontend-design</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">One committed direction per page</text>
+    </g>
+    <g transform="translate(317.33,240)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">DATA</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">02</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">ui-ux-pro-max</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">Palettes, type and UI rules to search</text>
+    </g>
+    <g transform="translate(594.67,240)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">VERIFIER</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">03</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">design-taste-frontend</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">House rules, consistency runner</text>
+    </g>
+    <line x1="40" y1="318" x2="860" y2="318" stroke="#0a0a0a" stroke-width="3"/>
+    <g transform="translate(40,321)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">VERIFIER</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">04</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">hallmark</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">90 gates and a sloplint runner</text>
+    </g>
+    <g transform="translate(317.33,321)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">NARRATOR</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">05</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">readme-skill</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">Evidence ledger for the README</text>
+    </g>
+    <g transform="translate(594.67,321)">
+      <path d="M10 0h244.3a10 10 0 0 1 10 10v68h-264.3v-68a10 10 0 0 1 10-10z" fill="#f6f6f6" stroke="#e4e4e4" stroke-width="1.5"/>
+      <text x="16" y="22" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#d92b21">COMPOSITOR</text>
+      <text x="248.3" y="22" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6b6b6b">06</text>
+      <text x="16" y="44" font-size="15.5" font-weight="700" fill="#0a0a0a">video-demo</text>
+      <text x="16" y="63" font-size="12.5" fill="#6b6b6b">Scenes, narration, an ffmpeg cut</text>
+    </g>
+    <line x1="40" y1="399" x2="860" y2="399" stroke="#0a0a0a" stroke-width="3"/>
+  </g>
+</svg>
