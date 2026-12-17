@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 64" width="380" height="64" role="img" aria-label="Run tocsmith: node bin/tocsmith.js docs/guide.md">
+  <title>Run tocsmith: node bin/tocsmith.js docs/guide.md</title>
+  <rect width="380" height="64" rx="14" fill="#1b4332"/>
+  <text x="22" y="27" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700">Run tocsmith</text>
+  <text x="22" y="48" fill="#d8f3e6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5">node bin/tocsmith.js docs/guide.md</text>
+  <path d="M338 32h14m-6-6 6 6-6 6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
