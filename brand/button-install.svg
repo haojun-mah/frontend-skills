@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 64" width="440" height="64" role="img" aria-label="Install the shelf: npx skills add haojun-mah/frontend-skills --all"><title>Install the shelf: npx skills add haojun-mah/frontend-skills --all</title><rect width="440" height="64" rx="14" fill="#d92b21"/><path d="M34 20v18m0 0l-8-8m8 8l8-8M24 46h20" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="29" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#ffffff">Install the shelf</text><text x="62" y="48" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#ffe3e0">npx skills add haojun-mah/frontend-skills --all</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 64" width="456" height="64" role="img" aria-label="Install the shelf: npx skills add haojun-mah/frontend-skills --all">
+  <title>Install the shelf: npx skills add haojun-mah/frontend-skills --all</title>
+  <rect x="0.75" y="0.75" width="454.5" height="62.5" rx="13.25" fill="#d92b21" stroke="#d92b21" stroke-width="1.5"/>
+  <path d="M34 22v15m0 0l-6.5-6.5m6.5 6.5l6.5-6.5M24 44h20" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="29" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#ffffff">Install the shelf</text>
+  <text x="62" y="48" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#ffe3e0">npx skills add haojun-mah/frontend-skills --all</text>
+</svg>

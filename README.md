@@ -1,25 +1,25 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
-  <img src="brand/icon.svg" width="64" height="64" alt="Frontend Skills icon">
+  <source media="(prefers-color-scheme: dark)" srcset="brand/banner-on-dark.svg">
+  <img src="brand/banner.svg" width="900" height="440" alt="Frontend Skills: six agent skills on one shelf. frontend-design sets taste, ui-ux-pro-max brings design data, design-taste-frontend and hallmark verify the page, readme-skill narrates the README and video-demo composites the demo video.">
 </picture>
 
 <h1 align="center">Frontend Skills</h1>
 
-**Six agent skills for frontend, UI and documentation work, each proven by a demo it built.**
+**Six agent skills for frontend, UI and documentation work, each with a demo you can open in this repo.**
 
 Claude Code, Cursor, Codex, Pi or any agent that reads `SKILL.md`
 
-No build step · One command per skill · Every skill ships a demo
+No build step | Every skill ships a demo
 
 <p>
-  <a href="https://haojun-mah.github.io/frontend-skills/"><b>Website</b></a> ·
-  <a href="#the-shelf">The shelf</a> ·
-  <a href="#the-demos">The demos</a> ·
-  <a href="#how-the-shelf-fits-together">How it fits</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#docs">Docs</a> ·
+  <a href="https://haojun-mah.github.io/frontend-skills/"><b>Website</b></a> |
+  <a href="#the-shelf">The shelf</a> |
+  <a href="#the-demos">The demos</a> |
+  <a href="#how-the-shelf-fits-together">How it fits</a> |
+  <a href="#quick-start">Quick start</a> |
+  <a href="#docs">Docs</a> |
   <a href="#credits">Credits</a>
 </p>
 
@@ -28,10 +28,8 @@ No build step · One command per skill · Every skill ships a demo
 <p>
   <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="Install the shelf: npx skills add haojun-mah/frontend-skills --all"></a>
   &nbsp;
-  <a href="#the-demos"><img src="brand/button-demos.svg" height="56" alt="Open the demos"></a>
+  <a href="#the-demos"><img src="brand/button-demos.svg" height="56" alt="Open the demos: six demos, no build step"></a>
 </p>
-
-**Two set the design direction, two check the finished page, one writes the README to match, one cuts the demo video.**
 
 ```bash
 npx skills add haojun-mah/frontend-skills --all
@@ -39,11 +37,11 @@ npx skills add haojun-mah/frontend-skills --all
 
 </div>
 
-Most frontend agent skills fail one of two ways: taste with no floor, or a floor with no taste. This shelf carries one of each kind. A taste skill and a design data skill set the direction. Two verifiers check the finished page and fail what drifts. A narrator checks a repo before it writes the page describing it. A compositor turns the same shelf into a narrated 1080p demo. Each skill ships with a demo you can open in a browser from this repo. Nothing here is a framework or a package you import; they are instructions and scripts an agent reads.
+Most frontend agent skills fail one of two ways: taste with no floor, or a floor with no taste. This shelf has both. Two skills set the design direction, two verifiers check the finished page and fail what drifts, one writes the README from what the repo proves, and one cuts a narrated 1080p demo. Each skill ships with a demo you can open in a browser in this repo. None of it is a framework or a package you import: they are instructions and scripts an agent reads.
 
 ---
 
-**Contents:** [The shelf](#the-shelf) · [The demos](#the-demos) · [Quick start](#quick-start) · [How the shelf fits together](#how-the-shelf-fits-together) · [Project health](#project-health) · [What was measured](#what-was-measured) · [Non-goals](#non-goals) · [Docs](#docs) · [License](#license) · [Credits](#credits)
+**Contents:** [The shelf](#the-shelf) | [The demos](#the-demos) | [Quick start](#quick-start) | [How the shelf fits together](#how-the-shelf-fits-together) | [Project health](#project-health) | [What was measured](#what-was-measured) | [Non-goals](#non-goals) | [Docs](#docs) | [License](#license) | [Credits](#credits)
 
 ## The shelf
 
@@ -92,7 +90,7 @@ Builds a 45 to 90 second 1080p demo without a text-to-video model. A scene spec 
 </tr>
 </table>
 
-The verifiers are what make the shelf worth trusting. A skill that claims taste but cannot check its own output is a longer prompt. The narrator points the same idea at prose: it checks the repo before it writes the sentence. The compositor points it at video: it measures the mix, scores the cut, and regenerates.
+The verifiers are what make the shelf worth trusting; a skill that claims taste but cannot check its own output is just a longer prompt. The narrator applies the same idea to prose, checking the repo before it writes the sentence. The compositor applies it to video, scoring the cut and regenerating what falls short.
 
 ---
 
@@ -102,63 +100,50 @@ Every demo is self-contained HTML in [`demo/`](demo/). Click through, or look at
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="demo/1-frontend-design-skylark.html"><img src="shots/demo-1.jpg" alt="Skylark landing page: warm paper ground, ink navy serif headline reading Half the birds pass over at night, a dark call-to-action button, and two small orange bar charts of bird passages on the right"></a><br><sub><code>demo/1-frontend-design-skylark.html</code> · dawn birdwatching alerts, one committed look</sub></td>
-<td width="50%" valign="top"><a href="demo/2-ui-ux-pro-max-ledger.html"><img src="shots/demo-2.jpg" alt="Ledger billing dashboard: blue sidebar with Overview, Invoices, Customers, a row of four stat cards, a net volume line chart rising to 112,839, and a recent invoices table"></a><br><sub><code>demo/2-ui-ux-pro-max-ledger.html</code> · billing dashboard from the design data search</sub></td>
+<td width="50%" valign="top"><a href="demo/1-frontend-design-skylark.html"><img src="shots/demo-1.jpg" alt="Skylark landing page: warm paper ground, ink navy serif headline reading Half the birds pass over at night, a dark call-to-action button, and two small orange bar charts of bird passages on the right"></a><br><sub><code>demo/1-frontend-design-skylark.html</code> | dawn birdwatching alerts, one committed look</sub></td>
+<td width="50%" valign="top"><a href="demo/2-ui-ux-pro-max-ledger.html"><img src="shots/demo-2.jpg" alt="Ledger billing dashboard: blue sidebar with Overview, Invoices, Customers, a row of four stat cards, a net volume line chart rising to 112,839, and a recent invoices table"></a><br><sub><code>demo/2-ui-ux-pro-max-ledger.html</code> | billing dashboard from the design data search</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="demo/3-taste-kolin/index.html"><img src="shots/demo-3.jpg" alt="Kolin kettle product page: a fixed top nav, a large headline fading over a colour photograph of a glass pour-over kettle and a dark gooseneck kettle on a kitchen counter"></a><br><sub><code>demo/3-taste-kolin/index.html</code> · enamel kettle page on the skill's own assets</sub></td>
-<td width="50%" valign="top"><a href="demo/4-hallmark-before-after/index.html"><img src="shots/demo-4.jpg" alt="Hallmark before and after page: title One page, before and after the audit, two buttons to open each half, and side-by-side screenshots of a purple gradient hero and a clean editorial page"></a><br><sub><code>node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html</code></sub></td>
+<td width="50%" valign="top"><a href="demo/3-taste-kolin/index.html"><img src="shots/demo-3.jpg" alt="Kolin kettle product page: a fixed top nav, a large headline fading over a colour photograph of a glass pour-over kettle and a dark gooseneck kettle on a kitchen counter"></a><br><sub><code>demo/3-taste-kolin/index.html</code> | enamel kettle page built on the skill's own assets</sub></td>
+<td width="50%" valign="top"><a href="demo/4-hallmark-before-after/index.html"><img src="shots/demo-4.jpg" alt="Hallmark before and after page: title One page, before and after the audit, two buttons to open each half, and side-by-side screenshots of a purple gradient hero and a clean editorial page"></a><br><sub><code>demo/4-hallmark-before-after/index.html</code> | one landing page before and after the audit</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="demo/5-readme-skill-tocsmith/rendered.html"><img src="shots/demo-5.jpg" alt="The tocsmith README rendered as GitHub shows it: a project icon above the tocsmith title, a bold pitch line, one row of three badges, and the run command with the quick start section"></a><br><sub><code>cd demo/5-readme-skill-tocsmith &amp;&amp; python3 render.py</code></sub></td>
-<td width="50%" valign="top"><a href="demo/6-video-demo/index.html"><img src="shots/demo-6.jpg" alt="The video demo page: a dark navy title screen reading The shelf: five skills with five outlined cards for taste, data, verifier, verifier and narrator, and a footer line"></a><br><sub><code>demo/6-video-demo/index.html</code> · a 69.6s narrated cut of this shelf</sub></td>
+<td width="50%" valign="top"><a href="demo/5-readme-skill-tocsmith/rendered.html"><img src="shots/demo-5.jpg" alt="The tocsmith README rendered as GitHub shows it: a project icon above the tocsmith title, a bold pitch line, one row of three badges, and the run command with the quick start section"></a><br><sub><code>demo/5-readme-skill-tocsmith/rendered.html</code> | the tocsmith README as GitHub renders it</sub></td>
+<td width="50%" valign="top"><a href="demo/6-video-demo/index.html"><img src="shots/demo-6.jpg" alt="The video demo page: a dark navy title screen reading The shelf: five skills with five outlined cards for taste, data, verifier, verifier and narrator, and a footer line"></a><br><sub><code>demo/6-video-demo/index.html</code> | a 69.6s narrated cut of this shelf</sub></td>
 </tr>
 </table>
 
 - **Skylark** shows `frontend-design` committing to one look (warm paper, ink navy, a single coral signal) instead of a default gradient hero.
 - **Ledger** runs the design-system search in `ui-ux-pro-max` for a data-dense dashboard. The page is built from the palette and the Fira Sans with Fira Code pairing it returned.
 - **Kolin** is built on the `design-taste-frontend` assets folder itself: its `assets/` is byte-identical to the skill's, plus `starter.html`. The page is the skill's layout system running on real product copy. The skill's own checker still finds findings on it, so this demo is a build with findings, not a clean pass.
-- **Hallmark's** before and after is one landing page going from 47 gate failures to zero. Both halves are in the folder, and `node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html` still prints 47 FAIL and `after.html` still prints clean.
-- **tocsmith** is a real Markdown table-of-contents CLI with eight tests. Its README was written by `readme-skill`, then rendered the way GitHub renders it: the screenshot is the check. The README leads with the project's own icon above the title, one badge row, and the run command above the fold. [How it was checked](demo/5-readme-skill-tocsmith/notes.md).
-- **The 69.6s cut** is this shelf describing itself: six HTML scenes, six narrations from `qwen3-tts`, one ffmpeg timeline. It was filmed when the shelf had five skills, so the cards scene lists five and the narration says five. The demo page calls that out rather than pretending otherwise. It carries three keyframes from the finished file, a 3 second GIF of the push-in, and the rubric that took it from 23/30 to 27/30. The 8.6MB video is not in the repo; the frames and the spec that produced it are.
+- **Hallmark's** before and after is one landing page going from 47 gate failures to zero. Both halves are in the folder: `node skills/hallmark/scripts/sloplint.mjs demo/4-hallmark-before-after/before.html` still prints 47 FAIL, and running it on `after.html` prints clean.
+- **tocsmith** is a real Markdown table-of-contents CLI with eight tests. Its README was written by `readme-skill`, then rendered the way GitHub renders it by `python3 render.py` in that folder: the screenshot is the check. The README leads with the project's own icon above the title, one badge row, and the run command above the fold. [How it was checked](demo/5-readme-skill-tocsmith/notes.md).
+- **The 69.6s cut** is this shelf describing itself: six HTML scenes narrated by `qwen3-tts` and cut on one ffmpeg timeline. It was filmed when the shelf had five skills, so the cards scene and the narration say five; the demo page calls that out rather than pretending otherwise. It carries three keyframes from the finished file, a 3 second GIF of the push-in and the rubric that took it from 23/30 to 27/30. The 8.6MB video is not in the repo, only the frames and the spec that produced it.
 
 ---
 
 ## Quick start
 
-The `skills` CLI installs a skill into `.agents/skills/<name>`, where Codex, Cursor, Pi and the rest read it, and symlinks Claude Code to the same folder. One command per skill:
-
-```sh
-npx skills add anthropics/skills --skill frontend-design
-npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max
-npx skills add github.com/Leonxlnx/taste-skill --skill design-taste-frontend
-npx skills add nutlope/hallmark
-npx skills add haojun-mah/frontend-skills --skill "README Generator"
-npx skills add haojun-mah/frontend-skills --skill "Video Demo Generator"
-```
-
-The `--skill` flag matters on the first three: those repos hold more than one skill, and without it the CLI installs all of them. The last two lines install this repo's `readme-skill` and `video-demo`, which land under their frontmatter names, `readme-generator` and `video-demo-generator`, rather than their folder names.
-
-Or take all six from this repo in one command, which is what the shelf install above does:
+The `skills` CLI installs a skill into `.agents/skills/<name>`, where Codex, Cursor, Pi and the rest read it, and symlinks Claude Code to the same folder. One command installs all six from this repo:
 
 ```sh
 npx skills add haojun-mah/frontend-skills --all
 ```
 
-Add `-g` to any line to install for every project instead of the current one. The CLI prints the folder it wrote:
+Add `-g` to install for every project instead of the current one. To take a single skill, use its own command:
 
-```text
-✓ ./.agents/skills/<name>
-```
+| Skill | Source | Install on its own |
+|---|---|---|
+| frontend-design | [anthropics/skills](https://github.com/anthropics/skills) | `npx skills add anthropics/skills --skill frontend-design` |
+| ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max` |
+| design-taste-frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `npx skills add github.com/Leonxlnx/taste-skill --skill design-taste-frontend` |
+| hallmark | [Nutlope/hallmark](https://github.com/nutlope/hallmark) | `npx skills add nutlope/hallmark` |
+| readme-skill | this repo | `npx skills add haojun-mah/frontend-skills --skill "README Generator"` |
+| video-demo | this repo | `npx skills add haojun-mah/frontend-skills --skill "Video Demo Generator"` |
 
-Or copy the folders straight out of this repo into `~/.agents/skills/`:
+The `--skill` flag matters on the first three: those repos hold more than one skill, and without it the CLI installs all of them. The last two land under their frontmatter names, `readme-generator` and `video-demo-generator`, rather than their folder names. Each folder in [`skills/`](skills/) is self-contained, so copying one into `~/.agents/skills/` works too.
 
-```sh
-git clone https://github.com/haojun-mah/frontend-skills.git
-cp -r frontend-skills/skills/<skill-name> ~/.agents/skills/
-```
-
-Each folder in [`skills/`](skills/) is self-contained and needs no install step. Three of the six want something beyond Node before their main check will run. `design-taste-frontend` wants Node 22 or newer plus Chrome, Edge or Chromium. `ui-ux-pro-max` queries its data through `scripts/search.py`, so it wants Python 3. `video-demo` wants `ffmpeg` with `ffprobe`, a Chromium for playwright, and a `SOCLAAS_API_KEY` for the narration. Hallmark's `sloplint.mjs` is the exception: it runs on Node alone, and only its optional render tier (`capture.mjs`, `sloplint-render.mjs`) reaches for puppeteer.
+Three of the six want something beyond Node before their main check will run. `design-taste-frontend` wants Node 22 or newer plus Chrome, Edge or Chromium. `ui-ux-pro-max` queries its data through `scripts/search.py`, so it wants Python 3. `video-demo` wants `ffmpeg` with `ffprobe`, a Chromium for playwright and a `SOCLAAS_API_KEY` for the narration. Hallmark's `sloplint.mjs` is the exception: it runs on Node alone, and only its optional render tier (`capture.mjs`, `sloplint-render.mjs`) reaches for puppeteer.
 
 ---
 
@@ -222,7 +207,7 @@ The first four rows were re-run in this pass. Several checks time text and paint
 | [`skills/design-taste-frontend/SKILL.md`](skills/design-taste-frontend/SKILL.md) | Verifier: house rules and the `consistency.mjs` runner |
 | [`skills/hallmark/SKILL.md`](skills/hallmark/SKILL.md) | Verifier: 90 gates and the `sloplint.mjs` lint runner |
 | [`skills/hallmark/references/gates.md`](skills/hallmark/references/gates.md) | All 90 gate rows, tiers, waivers and finish checks |
-| [`skills/readme-skill/SKILL.md`](skills/readme-skill/SKILL.md) · [§ Component specifications](skills/readme-skill/SKILL.md#component-specifications) | Narrator: six phases, evidence ledger, API drift pass, and the components to compose |
+| [`skills/readme-skill/SKILL.md`](skills/readme-skill/SKILL.md), [§ Component specifications](skills/readme-skill/SKILL.md#component-specifications) | Narrator: six phases, evidence ledger, API drift pass, and the components to compose |
 | [`skills/video-demo/SKILL.md`](skills/video-demo/SKILL.md) | Compositor: scene spec, HTML frames, narration, ffmpeg assembly, rubric |
 | [`skills/video-demo/example/rubric.md`](skills/video-demo/example/rubric.md) | Both scoring passes on the reference cut |
 | [`demo/5-readme-skill-tocsmith/notes.md`](demo/5-readme-skill-tocsmith/notes.md) | How the tocsmith README was built and checked, and what the render caught |
@@ -242,11 +227,6 @@ There is no root `LICENSE` file. Per folder: `skills/frontend-design/LICENSE.txt
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
-  <img src="brand/icon.svg" width="32" height="32" alt="Frontend Skills icon">
-</picture>
-
-Built with ❤️ by [Contributors](https://github.com/haojun-mah/frontend-skills/graphs/contributors)
+Built by [Contributors](https://github.com/haojun-mah/frontend-skills/graphs/contributors)
 
 </div>
