@@ -12,6 +12,10 @@ demo/5-readme-skill-tocsmith/
 ├── rendered.html          the same README through GitHub's GFM API, GitHub's README styles
 ├── render.py              regenerates all three renders: python3 render.py
 ├── stale-README.md        a deliberately drifted README, used to exercise the drift protocol
+├── brand/
+│   ├── icon.svg           64x64 project mark, light mode
+│   ├── icon-on-dark.svg   the same mark on a lifted tile, dark mode
+│   └── button-run.svg     380x64 run CTA button
 ├── notes.md               this file
 ├── audit.sh               the Phase 3.5 checks, runnable: ./audit.sh README.md
 ├── package.json           manifest the ledger was read from
@@ -59,7 +63,8 @@ the block into an optional line below it so the block stays at two commands.
 
 **2. First screen contract.** The project lands by line 12: `<h1 align="center">tocsmith</h1>` at
 line 1, the 110px wave band with the tagline at line 3, one badge row at line 7, the pitch at line
-9, and the run command at line 12. `## Quick start` follows at line 21. The tech-pill row the old
+9, and the run command at line 12. `## Quick start` follows at line 21. (The wave band was replaced
+in the later taste run below; the line numbers in this paragraph are the ones from this run.) The tech-pill row the old
 template would have put in that space was cut, which is the budget rule doing its job: three
 badges on one line instead of three badge rows plus icons.
 
@@ -69,7 +74,8 @@ gives a screen reader, a search result and the contract itself nothing to measur
 in the skill's hero template: `<h1>` first, a 110px wave band under it, `desc=` for the tagline,
 and no `text=` at all, so the same sentence never renders twice.
 
-**2b. Two defects the render caught, and the rules they added.** The first screenshot was taken
+**2b. Two defects the render caught, and the rules they added.** (The capsule-render hero described
+here was replaced in the later taste run below.) The first screenshot was taken
 only because the contract says to check the first screen as a reader sees it, and it failed twice.
 The capsule-render hero used the template's default `fontColor=ffffff` on palette `2,3`, which is a
 pale green to pale blue gradient: white on it is unreadable, and the project name vanished into the
@@ -185,7 +191,8 @@ note: what shipped, the ledger, the source-checked table, the link delta, and th
 - No package was published, so the install line documents `npm install -g .` from a checkout and
   says so. `npm install -g tocsmith` was not written, because a registry lookup for the name was
   not performed and an unpublished package is not an install path.
-- The capsule-render and shields.io URLs returned HTTP 200 when fetched. Whether they *look* right
+- The capsule-render and shields.io URLs returned HTTP 200 when fetched. (The capsule-render URLs
+  were dropped from the README in the later taste run below; only the shields.io badges remain.) Whether they *look* right
   was checked by rendering the page (`first-screen.png`), which is the only reason the hero text
   colour and the badge stacking were caught at all.
 - `npm test` and `npm run lint` were both run here and pass. The CI workflow in
@@ -193,8 +200,8 @@ note: what shipped, the ledger, the source-checked table, the link delta, and th
   so nothing in this demo should be read as "CI is green". The README says the workflow is
   configured, which is all the files support.
 - The shipped CLI (`src/`, `bin/`, `test/`) makes no network calls. The two demo scripts do:
-  `render.py` posts the README to GitHub's Markdown API and fetches the capsule-render SVG, and
-  `audit.sh` is local only. Read scope claims that way: they describe the tool, not the tooling
+  `render.py` posts the README to GitHub's Markdown API (it also fetched the capsule-render SVG
+  until the later taste run replaced that hero), and `audit.sh` is local only. Read scope claims that way: they describe the tool, not the tooling
   around the demo.
 - The library example was read from source and checked line by line against `src/index.js`, not
   executed as a script.
@@ -213,3 +220,48 @@ note: what shipped, the ledger, the source-checked table, the link delta, and th
 Adapted from `event4u-app/agent-config` (evidence ledger and re-analysis gate),
 `adewale/good-readme` (API drift protocol, link-delta discipline, the quality and anti-pattern
 lists) and `nateberkopec/dotfiles` (Flesch-Kincaid target and plain-English guidance).
+
+## Later run: visual taste update
+
+The shelf's README skill now leads with the project's own mark. A stock capsule-render wave on
+every repo is the fallback, not the first choice, so the proof run was updated to follow that
+taste: the capsule-render hero and footer wave were removed, and the README now opens with the
+project icon above the title, a custom run button, and a plain footer line.
+
+- Added `brand/icon.svg` (64x64, ink `#0d1b2a` tile, rx 14, three white list bars of decreasing
+  width with green `#2f9e6e` bullets and a small arrow) and `brand/icon-on-dark.svg` (tile lifted
+  to `#16283c` with a `#333c4a` inner stroke so it survives GitHub dark mode). The README shows
+  them through a centered `<picture>` with `prefers-color-scheme: dark`, 64px, alt `tocsmith icon`.
+- Added `brand/button-run.svg` (380x64, rx 14, `#1b4332`, white bold "Run tocsmith" label plus the
+  mono command `node bin/tocsmith.js docs/guide.md`), rendered at height 56 and linked to
+  `#quick-start`.
+- The support block gained a one-line description ("A zero-dependency Markdown table-of-contents
+  generator for Node 20 and newer."), a constraint line (`No dependencies · Node 20+ · 8 tests`,
+  all three checked against `package.json`, `src/` and `test/`), and a nav row to the four main
+  headings. The single badge row, pitch and run command stayed.
+- The footer is now one centered line, `Built by tocsmith contributors · MIT`, with no wave.
+- `render.py` dropped `freeze_hero` (the old capsule-render fetch and inline), its unused `re`
+  import and the `.hero-frozen` rule. Local `<img>` SVGs do not fade in, so the GitHub markdown
+  API output goes straight to disk.
+
+First-screen line numbers after the edit (git-style source lines before rendering):
+
+| Element | Line |
+|---|---:|
+| `<h1 align="center">tocsmith</h1>` | 8 |
+| Tagline (bold) | 12 |
+| One-line description | 14 |
+| Constraint line | 16 |
+| Nav row | 18 |
+| Badge row (one line) | 20 |
+| Run button image | 22 |
+| Run command block | 24-26 |
+| `## Quick start` | 34 |
+
+Re-rendered with `python3 render.py`: `rendered.html`, `first-screen.png` (1280x860) and
+`shots/demo-5.jpg` (960x800) were all rewritten. The screenshots show the icon, title, tagline,
+badges, button and command above the fold, and `## Quick start` at the bottom edge of the 1280x860
+capture. `rendered.html` contains no capsule-render references; the three local `brand/` SVGs are
+referenced by the GitHub markdown API output. `./audit.sh README.md` passes with four resolved
+anchors (`#quick-start`, `#what-it-does`, `#project-health`, `#license`); `node --test` is 8 pass
+and `npm run lint` is clean.

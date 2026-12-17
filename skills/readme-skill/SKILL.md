@@ -108,6 +108,14 @@ Scan in this session. Prior knowledge of the repo, a summary from an earlier run
 - `.env.example` or config templates
 - Monorepo detection: `packages/`, `apps/`, `crates/`, workspace configs
 
+### Visual asset signals
+
+- Brand mark: a `brand/` directory with an icon, logo, button or og card; `brand/logo/*.svg`; logos under `assets/`; `favicon.*`; icons under `public/`. Note whether a dark variant exists (`-on-dark` or `dark` in the filename).
+- Product images: `docs/**/*.{png,jpg,jpeg,gif,webp,svg}`, `shots/`, `screenshots/`, `demo/`, `site/` media, and media already referenced from the README. For each one, note the command or page that produces it.
+- Live demo: a URL in the manifest `homepage`, a docs site, or a GitHub Pages deploy.
+- Diagrams: `docs/architecture.md` or `references/*.md` containing mermaid blocks, or existing diagram files.
+- Social card: an existing `og.png` or og image.
+
 ### Git signals (if git repo)
 
 - Total commits, first commit date
@@ -131,6 +139,7 @@ ledger:
   requirements: <runtime versions from engines, rust-version, requires-python, CI matrix>
   counts:       <test files, workflows, exports, endpoints: only numbers a badge or table will show>
   doc_targets:  <files and anchors the README will link to>
+  visuals:      <brand mark files and dark variant, product shots/GIFs with the command or page that produces each, live demo URL, diagram files>
   visual_keep:  <line range of an existing hero, banner, or badge block to preserve byte for byte>
 ```
 
@@ -138,6 +147,7 @@ Rules for the ledger:
 
 - An unknown cell is a TODO, not a blank. Run `ls`, `grep`, `find`, or read the file before you write the line that depends on it.
 - Copy values verbatim. If `package.json` says `0.4.0-beta.2`, the badge and the install line say `0.4.0-beta.2`.
+- The `visuals` cell is never blank. Record brand mark files (and whether a dark variant exists), product shots or GIFs with the command or page that produces each, the live demo URL, and any diagram files. If the repo has none, the cell says `visuals: none found, a brand kit can be generated`.
 - Commands must exist. A command that is not in the manifest scripts, Makefile, Taskfile, or CI config is invented, and invented commands are the fastest way to lose a reader.
 - For every API name, command, flag, config key, and import you plan to document, confirm the definition, not just a string match. Read the export file, the CLI parser, or the schema.
 - A dependency in the manifest is not a feature. Do not turn `redis` in dependencies into "ships with Redis support" unless the code calls it.
@@ -151,13 +161,13 @@ Based on scan results, classify the project:
 
 | Personality | Detection signals | Visual style |
 |-------------|-------------------|--------------|
-| **CLI Tool** | Binary output, `clap`/`cobra`/`argparse`, no frontend | Terminal aesthetic: ASCII art hero, monospace, green accents |
-| **Web App** | React/Vue/Svelte, frontend routes, CSS | Modern gradient: capsule render hero, colorful badges, screenshots section |
-| **API/Backend** | Express/FastAPI/Gin, route definitions, no frontend | Clean professional: minimal hero, sequence diagrams, endpoint tables |
-| **Library/SDK** | Published to npm/crates/PyPI, mainly exports | Documentation-focused: clean hero, API reference section, install tabs |
-| **DevOps/Infra** | Terraform/Docker/K8s dominant | Infrastructure: architecture diagrams, deployment section first |
+| **CLI Tool** | Binary output, `clap`/`cobra`/`argparse`, no frontend | Brand mark hero (ASCII art for `--style terminal`), terminal output images where useful, monospace |
+| **Web App** | React/Vue/Svelte, frontend routes, CSS | Product screenshot or og card hero, brand mark, demo GIF grid |
+| **API/Backend** | Express/FastAPI/Gin, route definitions, no frontend | Brand mark hero, sequence and route tables |
+| **Library/SDK** | Published to npm/crates/PyPI, mainly exports | Brand mark hero, installed-output screenshots, API tables |
+| **DevOps/Infra** | Terraform/Docker/K8s dominant | Brand mark hero, architecture diagrams first |
 | **Monorepo** | Multiple packages/apps with workspace config | Overview plus per-package READMEs (see Monorepo Mode) |
-| **Data/ML** | Notebooks, model files, datasets | Research-style: results tables, model architecture diagrams |
+| **Data/ML** | Notebooks, model files, datasets | Brand mark hero, results tables, architecture diagrams |
 
 The personality drives every visual decision downstream.
 
@@ -198,7 +208,8 @@ Pick 3 to 4 from this pool based on what is missing or ambiguous from the scan:
 
 | Condition | Question |
 |-----------|----------|
-| Has screenshots dir or assets | "I found images in `{dir}`. Want me to include a screenshots section with these?" |
+| Has screenshots dir or assets | "I found images in `{dir}`. Want a product image grid of the real screenshots or GIFs, each captioned with the command that produces it?" |
+| No logo or icon found | "I found no logo or icon. I can generate a small brand kit under `brand/` (icon light/dark, two SVG buttons, og card) from the project's name and existing favicon. Want that?" |
 | No examples directory | "Do you have a quick usage example in mind? (3 to 5 lines of code showing the core use case)" |
 | Multiple entry points / apps | "I see multiple apps: {list}. Should the README cover all of them, or focus on one?" |
 | Has deploy config but no docs | "I see you have {Docker/K8s/Terraform} setup. Want a deployment section in the README?" |
@@ -232,29 +243,32 @@ Wait for the user's answers before proceeding to Phase 3. If the answers contrad
 3. Hook Paragraph (ALWAYS, 2-3 sentences max)
 4. Visual Divider
 5. Highlights / Features (if non-trivial project)
-6. Quick Start / Installation
-7. Visual Divider
-8. Architecture (if >3 source directories)
-9. Usage / Examples
-10. API Reference (if library/API)
-11. Configuration (if .env.example or config files exist)
-12. Non-goals (if scope is easy to misread)
-13. Visual Divider
-14. Repo Health Scorecard
-15. Contributing (link or inline)
-16. License
-17. Footer with acknowledgements/links
+6. Show it working (product images, when the product is visual)
+7. Quick Start / Installation
+8. Visual Divider
+9. Architecture (if >3 source directories)
+10. Usage / Examples
+11. API Reference (if library/API)
+12. Configuration (if .env.example or config files exist)
+13. Non-goals (if scope is easy to misread)
+14. Visual Divider
+15. Repo Health Scorecard
+16. Measured results (only when there are measurements)
+17. Contributing (link or inline)
+18. Docs (when `doc_targets` holds more than one doc file)
+19. License
+20. Footer with acknowledgements/links
 ```
 
 **Important rule**: only include sections that the repo scan justifies. An empty section is worse than no section. A CLI tool with 2 files does not need an architecture diagram.
 
 ### The first screen contract
 
-Before scrolling, a reader should have the project. That is the whole job of the top of the file, and it has a budget: roughly the first 40 rendered lines from the H1 down to the quick start command. The H1 is the `<h1>` at the top, not the project name inside a hero image; if the file has no heading before `## Quick start`, the budget has no floor and the check cannot run.
+Before scrolling, a reader should have the project. That is the whole job of the top of the file, and it has a budget: roughly the first 40 rendered lines from the H1 down to the quick start command. The H1 is the `<h1>` at the top, or the alt of a brand lockup image that carries the wordmark; if the file has no heading and no lockup alt before `## Quick start`, the budget has no floor and the check cannot run.
 
 Those 40 lines must carry four things:
 
-1. The name, as a real `<h1>` or markdown H1, and legible as text rather than only as pixels inside a hero image.
+1. The name, as a real `<h1>` or markdown H1, or as the exact project name in the `alt` of a brand lockup image that carries the wordmark. If a horizontal lockup is used, the alt must equal the project name. If the mark is icon only, a real `<h1>` is required.
 2. One sentence saying what the project is and who it is for.
 3. The install or run command, or one line telling the reader where it is.
 4. The primary call to action: try it, read the docs, or see the demo.
@@ -262,7 +276,7 @@ Those 40 lines must carry four things:
 Budget rules:
 
 - The badge bar costs one or two lines. If it grows past that, badges are eating the first screen.
-- The capsule-render hero is an image, and images are tall. A 200px hero plus four badge rows plus a tech-stack pill row can spend the entire budget before the hook is visible. When that happens, cut the tech pill row, not the hook.
+- The hero art has a size budget: a brand mark is at most 72px tall, a hero product card is at most about 720px wide, and the badge bar stays at two lines or fewer. Every pixel of hero art comes out of the 40-line budget before the hook is visible. When that happens, cut the tech pill row, not the hook.
 - Nothing decorative goes between the hero and the hook paragraph. No second divider, no table of contents, no "About" preamble.
 - A table of contents is fine after the hook, and worth adding once the README passes roughly 150 lines or 6 top-level sections.
 - On `--style minimal` the contract is stricter: name, tagline, install, usage. Nothing else is required and nothing else may push those four down.
@@ -275,7 +289,87 @@ Check it the way a reader does: render the file, look at the first screen only, 
 
 Every component below is a template with rules attached. Fill the template, then run it against the ledger. A component that cannot be filled from the ledger is a component to cut.
 
-### HERO BLOCK, primary: capsule render (option A)
+### HERO BLOCK, primary: brand mark (option A)
+
+Lead with the project's own mark. Reach for this option whenever a brand mark exists in the repo or the brand kit below can be generated.
+
+````markdown
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
+  <img src="brand/icon.svg" width="64" height="64" alt="{PROJECT_NAME} icon">
+</picture>
+
+<h1 align="center">{PROJECT_NAME}</h1>
+
+**{one-sentence tagline}**
+
+{who it is for} · {stack}
+
+{optional constraint line: No cloud · No API keys · Python standard library}
+
+[In-page nav: **[Quick start](#quick-start)** · **[Docs](docs)** · **[Live demo](https://...)**]
+
+{badges, one row}
+
+{optional custom SVG CTA buttons}
+
+**{one sentence of pitch}**
+
+```bash
+{run command}
+```
+
+</div>
+````
+
+Everything in that block lives inside one `<div align="center">`: mark, name, tagline, support lines, nav, badge row, buttons, pitch, command. The div is the centre line, and it ends before the prose starts.
+
+**Variant: wordmark lockup.** If the repo has `brand/logo/{name}-horizontal.svg` plus `-on-dark.svg`, the lockup at height 72 with `alt="{PROJECT_NAME}"` may replace the icon and the `<h1>`:
+
+```markdown
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/{name}-horizontal-on-dark.svg">
+  <img src="brand/logo/{name}-horizontal.svg" height="72" alt="{PROJECT_NAME}">
+</picture>
+```
+
+When the mark is icon only (no wordmark), a real `<h1>` is required. The tagline and every support line come from the evidence ledger; if a line has no source, cut it.
+
+### Brand asset kit
+
+When the repo has no brand mark, generate a small kit under `brand/` from the project name, the existing favicon or app icon, and the project's own text colour. Keep every file a real asset of this project, never a placeholder.
+
+- `brand/icon.svg` and `brand/icon-on-dark.svg`: 64x64 viewBox, rounded square `rx="14"`, mark taken from the favicon, app icon, or initials. Hand-author the mark with rects and paths so there is no font dependency. The dark variant keeps the tile visible on a dark page, for example with a subtle border or an inverted surface.
+- `brand/logo/{name}-horizontal.svg` and `{name}-horizontal-on-dark.svg`: mark plus wordmark. `<text>` is allowed, but it renders in the viewer's fonts; use paths if the brand font matters.
+- `brand/button-{primary}.svg` and `brand/button-{secondary}.svg`: for example 380x64, rounded rect `rx="14"`, one bold label line plus one mono command or link line, rendered at height 56. Include `<title>` and `aria-label`.
+- `brand/og.png`: 1280x640 social card that doubles as the README hero for visual products.
+
+Rules for the kit:
+
+- A committed script generates and checks the assets, for example `brand/make-og.py` run with the repo's browser or ffmpeg. The card cannot drift from the code that way.
+- Never commit placeholder logos. If the kit is not generated, the hero falls back to option C or D.
+- Every generated SVG carries the project name in its `<title>` and `aria-label`, and every `<img>` that references it carries the project name in its `alt`.
+- The script is listed in the ledger under `visuals` and in the report.
+
+### HERO BLOCK, primary image: product card (option B)
+
+When the product is visual (a web app, a CLI that renders output, a tool with a UI), show a linked image of `brand/og.png` or the best real screenshot at width 720. Place it after the badge row.
+
+```markdown
+<div align="center">
+
+<a href="{live demo or docs URL}"><img src="brand/og.png" width="720" alt="{long descriptive alt naming the real values visible}"></a>
+
+</div>
+```
+
+The alt describes what is visible with real measured values, for example the output size, duration, loudness, or version shown in the image. Never write "screenshot of the app". If the image is a screenshot rather than the og card, give it the same treatment: width 720, linked to the demo, alt naming the visible content and real values.
+
+### HERO BLOCK, fallback: capsule render (option C)
+
+Use this ONLY when the repo has no brand mark, no product screenshot and the user supplied no image. A stock wave on every repo is what this fallback exists to avoid.
 
 Generate a capsule-render URL based on project personality:
 
@@ -301,7 +395,7 @@ Everything in that block lives inside one `<div align="center">`: name, wave, ba
 
 The name goes in an `<h1>`, not only inside the image's `text=` parameter. Two reasons, and both are load-bearing: a real heading is what the first screen contract counts from, and an image-only title gives GitHub, screen readers, search results, and anything that parses the file nothing to read. Rendered, the H1 sits above a shorter wave band and the name is the largest thing on the page. Put the tagline in the image `desc=` and keep `text=` out of the URL, so the same sentence never appears twice.
 
-The image is decoration. Decoration is allowed to be 110 pixels tall, not 200, because every pixel of it comes out of the first screen budget below.
+The image is decoration. Decoration is allowed to be 110 pixels tall, not 200, because every pixel of it comes out of the first screen budget above.
 
 **Palette selection by personality:**
 
@@ -319,9 +413,9 @@ The image is decoration. Decoration is allowed to be 110 pixels tall, not 200, b
 - For minimal style: `rect` (clean edge)
 - For terminal style: `transparent` with dark background
 
-**Tagline**: extract from package.json description, Cargo.toml description, or pyproject.toml. If none found, ask the user.
+**Tagline**: extract from package.json description, Cargo.toml description, or pyproject.toml. If none found, ask the user. Support lines (who it is for, stack, constraints) must come from the ledger.
 
-### HERO BLOCK, fallback: ASCII art (option B)
+### HERO BLOCK, fallback: ASCII art (option D)
 
 When the user has no assets, prefers the terminal aesthetic, or for CLI projects, generate ASCII art.
 
@@ -344,7 +438,7 @@ print(art)
 
 Wrap in a centered code block with a box:
 
-```markdown
+````markdown
 <div align="center">
 
 ```
@@ -359,7 +453,7 @@ Wrap in a centered code block with a box:
 > **Your tagline here, one compelling sentence**
 
 </div>
-```
+````
 
 **Important**: always test that the pyfiglet output renders correctly. Some fonts produce characters that break markdown. If pyfiglet is not available, fall back to manually crafted ASCII using box-drawing characters:
 
@@ -413,15 +507,39 @@ Map detected technologies to skillicons slugs:
 ![Last Commit](https://img.shields.io/github/last-commit/{owner}/{repo}?style=flat)
 ```
 
+**Theme-adaptive badges.** When a badge ships dark and light variants (for example a `<picture>` wrapper around two image URLs), use `<picture>` with `prefers-color-scheme: dark`. The badge still sits on one source line.
+
+**Optional metric badges row.** If the project has a ranking or trend badge (trendshift, star-history rank), add it as its own row wrapped in `<picture>` for dark and light:
+
+```markdown
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://example.com/badge-dark.svg">
+  <img src="https://example.com/badge-light.svg" alt="{project} global rank" height="55">
+</picture>
+```
+
+The row budget still applies. Cut this row before cutting the hook.
+
+### Custom SVG buttons
+
+Optional, after the badge bar. When the repo has `brand/button-*.svg` (or the kit generates them), pair the install button with a second demos or docs button in one row:
+
+```markdown
+<p align="center">
+  <a href="#quick-start"><img src="brand/button-install.svg" height="56" alt="Install: npx {package} setup"></a>
+  <a href="{docs or demo URL}"><img src="brand/button-demos.svg" height="56" alt="Watch the demos"></a>
+</p>
+```
+
+Buttons supplement the runnable command block, never replace it: a reader must still see the copyable command. Link targets are tested in Phase 3.5. One row only; cut the second button before pushing the pitch out of the first screen.
+
 ### Visual dividers
 
-Use capsule-render thin separators between major sections:
+The default divider is a markdown `---`. Use the capsule-render `type=rect` separator only when the capsule-render hero fallback is in use, so the palette still matches:
 
 ```markdown
 <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList={SAME_PALETTE_AS_HERO}&height=1" width="100%" />
 ```
-
-This gives visual rhythm, like sections on a landing page.
 
 ### Hook paragraph
 
@@ -474,11 +592,52 @@ Extend with community plugins or build your own.
 
 Derive features from actual code analysis: exports, README claims, package keywords. Never invent features.
 
+### Show it working (product images)
+
+When the product is visual (a web app, a CLI that renders output, a UI with screens), show real screenshots or GIFs. Place this section right after Features, before Quick start.
+
+**Two-column grid** of real screenshots or GIFs, with the exact command that produces each:
+
+```markdown
+<table>
+<tr>
+<td width="50%"><a href="{live demo or docs URL}"><img src="{path}" alt="{one sentence describing what is visible}"></a><br><sub><code>{exact command from the ledger that produces it}</code></sub></td>
+<td width="50%"><a href="{live demo or docs URL}"><img src="{path}" alt="{one sentence describing what is visible}"></a><br><sub><code>{exact command from the ledger that produces it}</code></sub></td>
+</tr>
+</table>
+```
+
+Example cells for a CLI (from ffmpeg-skill):
+
+```markdown
+<td width="50%"><img src="docs/demos/captions_pop_karaoke.gif" alt="animated captions with a karaoke highlight"><br><sub><code>caption.py --animate pop --karaoke</code></sub></td>
+<td width="50%"><img src="docs/demos/reframe_crop.gif" alt="16:9 reframed to 9:16"><br><sub><code>fit.py --aspect 9:16 --fit crop</code></sub></td>
+```
+
+Example cell for a web app:
+
+```markdown
+<td width="50%"><a href="https://example.com/demo"><img src="docs/shots/editor.png" alt="the dashboard with three live subscriptions and a chart"></a><br><sub><code>pnpm dev</code></sub></td>
+```
+
+**Full-width showcase:**
+
+```markdown
+<p align="center"><a href="{anchor or demo URL}"><img src="{path}" width="720" alt="{long descriptive alt}"></a><br><sub>{caption}</sub></p>
+```
+
+Rules:
+
+- Alt text describes content and layout in words, not "screenshot". Example from ffmpeg-skill: sources and work steps on the left, the result in a phone frame in the middle, the caption and agent instruction on the right.
+- Freshness: images are of the current product. Name versioned files (for example `editor-v2.png`) or regenerate via the committed script. Never stock art, AI mockups, or placeholder images as product shots.
+- If the product is visual and no image exists, generate one with the repo's own render or browser tooling (for example the `brand/make-og.py` script or a Playwright screenshot of the running app) and commit it under `docs/`, `shots/`, or `brand/`.
+- Caption commands come from the evidence ledger.
+
 ### Quick start, tabbed installation
 
 Detect available package managers and generate tabs:
 
-```markdown
+````markdown
 <details open>
 <summary><strong>npm</strong></summary>
 
@@ -505,7 +664,7 @@ pnpm add package-name
 ```
 
 </details>
-```
+````
 
 For non-package projects (e.g. apps), generate:
 
@@ -528,7 +687,7 @@ Every command in the quick start gets run before the README ships, in a clean sh
 
 Auto-generate a Mermaid diagram from the directory structure scan. Only include it if the project has sufficient complexity (more than 3 source directories, or a clear multi-service architecture).
 
-```markdown
+````markdown
 ```mermaid
 graph LR
     A[Client] --> B[API Gateway]
@@ -537,9 +696,11 @@ graph LR
     D --> E[(Database)]
     D --> F[(Cache)]
 ```
-```
+````
 
-Use emoji in node labels for visual richness. Map to detected components:
+Use plain labels first; emoji are optional. Use `<br/>` for two-line labels (`A[AI agent<br/>Claude Code · Cursor]`) and edge labels for data flow (`-->|reads|`). Cap the README at one architecture diagram. If more diagrams exist (sequence, MCP, pipeline), put them in `docs/architecture.md` or `references/architecture.md` and link that file right under the diagram.
+
+Map to detected components (emoji optional):
 
 - Frontend 📱
 - API/Router 🔀
@@ -549,6 +710,35 @@ Use emoji in node labels for visual richness. Map to detected components:
 - Queue 📨
 - Storage 📁
 - External API 🌐
+
+**Tables beat prose for roles and routes.** When a mapping has two clear columns, use a table:
+
+```markdown
+| You want to... | Use |
+|----------------|-----|
+| Render a clip | `render.py` |
+
+| File | Who reads it | What it defines |
+|------|-------------|-----------------|
+| README.md | humans | landing page |
+```
+
+### Measured results table
+
+Place after the Repo Health Scorecard (section order item 16), when the repo has real measurements. Every number comes from the evidence ledger or the source that produced it.
+
+```markdown
+| Result | Measurement |
+|--------|-------------|
+| 100-prompt agent eval | **92/92** tasks, no raw ffmpeg calls |
+| Loudness target | **-14.0 LUFS** measured after export |
+```
+
+Rules:
+
+- Every number is copied from the ledger or source: tests, CI, timings, counts, check results.
+- Replace adjectives with measurements.
+- If nothing is measured, omit the section entirely.
 
 ### Directory tree
 
@@ -633,7 +823,19 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ### Footer
 
-Close with a capsule-render footer wave (inverted):
+Default footer is a centered line with the project's mark (optional, height 32) and credits, contributor, and license links:
+
+```markdown
+<div align="center">
+
+<img src="brand/icon.svg" height="32" alt="{PROJECT_NAME} icon">
+
+**Built with ❤️ by [Contributors](https://github.com/{owner}/{repo}/graphs/contributors)** · [License](LICENSE)
+
+</div>
+```
+
+Use the capsule-render footer wave only when the hero is the capsule-render fallback, with the same palette:
 
 ```markdown
 <div align="center">
@@ -643,6 +845,16 @@ Close with a capsule-render footer wave (inverted):
 **Built with ❤️ by [Contributors](https://github.com/{owner}/{repo}/graphs/contributors)**
 
 </div>
+```
+
+### Docs table
+
+Place near Contributing or License. List only files present in the ledger `doc_targets`, with sentence-case descriptions and anchor-level links:
+
+```markdown
+| File | What it covers |
+|------|----------------|
+| [references/scripts.md](references/scripts.md#verdict-thresholds) | Verdict thresholds |
 ```
 
 ---
@@ -734,9 +946,12 @@ Run this pass on the prose only. Headings, alt text, table cells, and callouts a
 
 ### `--style modern` (default)
 
-- Capsule render waving hero with gradient
+- Brand mark hero (capsule-render fallback only when the repo has no assets)
+- Product image grid
+- Mermaid architecture diagram
+- Measured results table
+- Footer line with the brand mark
 - Colorful tech stack icons
-- SVG dividers between sections
 - Feature grid with emoji
 - Full health scorecard
 
@@ -744,8 +959,8 @@ Run this pass on the prose only. Headings, alt text, table cells, and callouts a
 
 - ASCII art hero (pyfiglet)
 - Monochrome badges (`?color=0d1117&labelColor=161b22`)
-- No SVG dividers, use `---` only
-- Code-block heavy
+- No SVG dividers, use `---` split only
+- Code-heavy
 - No feature grid, use a bullet list
 - Hacker aesthetic
 
@@ -981,8 +1196,8 @@ Sections without markers are considered user-written and are never modified duri
 4. **Always verify URLs.** Test that badge URLs use correct owner/repo/workflow names and that the registry accepts the package name.
 5. **Always use the detected license.** Do not guess, and do not state a license that has no `LICENSE` file behind it.
 6. **Always preserve existing user content** in update mode.
-7. **Always center the hero block.** The `<h1>` and the badge bar go inside `<div align="center">`; the capsule-render image does not need the wrapper, since it already spans the full width. What matters is that the name, the badges and the tagline all sit on the same centre line.
-8. **Always match the capsule-render palette** between hero and footer.
+7. **Always center the hero block.** The `<h1>` or brand lockup and the badge bar go inside `<div align="center">`; the hero art sits on the same centre line. What matters is that the name, the badges and the tagline all sit on the same centre line, and the name is readable as text or as the lockup alt.
+8. **Match the capsule-render palette only when the capsule fallback is used**, between hero, dividers and footer.
 9. **The tagline is the most important line.** Spend time on it. It must be specific, not generic.
 10. **Write for humans.** The hook paragraph should read like something a person wrote, not a feature list.
 11. **No em or en dashes in prose.** Check the finished README for them before writing it; replace each with a comma, colon, period, or parentheses. This is Phase 4's hard rule.
@@ -993,6 +1208,11 @@ Sections without markers are considered user-written and are never modified duri
 16. **Resolve every internal link and anchor** before the README ships (Phase 3.5). Zero broken relative links, zero missing heading anchors, and an orphan-candidate list in the report even when it is empty.
 17. **For `--update`, run the API drift protocol** and report renamed, removed, moved, and changed symbols with the source file that proves each one. Never invent a compatibility alias to keep an old example alive.
 18. **State non-goals when scope is easy to misread.** One short list beats having the reader discover the boundary the hard way.
+19. **Prefer the repo's own mark over generated art.** Put the icon or logo at the top whenever one exists or the brand kit can be generated. Reach for capsule-render only with no mark, no screenshot and no supplied image.
+20. **Every product image is the real product**, carries a caption or command from the ledger, and has descriptive alt text.
+21. **Brand assets live in `brand/` and are generated by a committed script** so they track the project. No placeholder logos.
+22. **One architecture diagram in the README.** Extra diagrams live in docs or references and are linked under the diagram.
+23. **Numbers over adjectives.** Measured tables cite values that appear in the evidence ledger.
 
 ---
 
@@ -1013,7 +1233,12 @@ Run this against the draft before the report. It is the last gate, and every lin
 
 **First screen**
 
-- [ ] Name appears as text, not only inside a hero image
+- [ ] Name readable as text or as the exact project name in the lockup alt
+- [ ] Brand mark used when available (icon, logo, or generated kit)
+- [ ] Product images current, captioned with a ledger command, alt text describes content and layout
+- [ ] Generated brand assets come from a committed script, no placeholder logos
+- [ ] One architecture diagram in the README; extra diagrams live in docs or references and are linked
+- [ ] Measured numbers match the evidence ledger
 - [ ] One sentence says what the project is and who it is for
 - [ ] Install or run command is visible in the first screen, or one line points to it
 - [ ] Primary action is visible: try it, docs, or demo
@@ -1035,7 +1260,7 @@ Run this against the draft before the report. It is the last gate, and every lin
 - [ ] Orphan candidates are listed in the report
 - [ ] Badges are meaningful and resolve; broken or decorative ones are gone
 - [ ] Screenshots and diagrams match the current UI, or they are versioned in the filename
-- [ ] Hero, footer, and dividers share one palette
+- [ ] Hero, footer, and dividers share one palette when capsule-render fallback is used
 - [ ] Alt text on every image
 
 **Language**
@@ -1083,14 +1308,22 @@ Each of these is a failure mode the phases above are built to prevent. When a dr
 
 **Decoration over information.** A hero, two divider waves, a tech pill row, and a table of contents before the first sentence of prose. The visual system serves the reader; when it delays the answer, it is the problem.
 
+**The stock wave.** A capsule-render wave on a repo that has its own logo, icon or product screenshot.
+
+**The mystery picture.** A screenshot with no caption, no command, and alt text that says "screenshot".
+
+**The brochure diagram.** A Mermaid chart of services that do not exist, or a diagram that mirrors no directory or call path.
+
+**Superlatives without numbers.** "10x faster" with nothing measured; either measure it in the ledger or cut it.
+
 ---
 
 ## Report format
 
 Close every run with these five parts, in this order. Short, factual, and each one backed by a file or a command.
 
-1. **What shipped.** The README path, the style, and the sections included with a one-line reason for each.
-2. **Evidence ledger.** The Phase 1 ledger, filled in, so the reader can audit every claim.
+1. **What shipped.** The README path, the style, and the sections included with a one-line reason for each. Also list the visual assets used or created (brand mark, product images, diagrams, measured table).
+2. **Evidence ledger.** The Phase 1 ledger, filled in (including the `visuals` cell), so the reader can audit every claim.
 3. **Source checked.** A compact table for anything asserted about the code:
 
    | Claim in README | Source file | Checked how |
@@ -1109,27 +1342,29 @@ Close every run with these five parts, in this order. Short, factual, and each o
 For a TypeScript + React + PostgreSQL web app called "Velox":
 
 ```
-[Capsule Render Waving Hero, gradient, "Velox", tagline]
-
+[Brand mark hero: icon 64px light/dark, H1 "Velox", tagline]
+[Support: for product teams on React + Postgres · No cloud]
 [Build ✓] [Coverage 94%] [MIT License] [v2.1.0]
-
-[★ 1.2k] [⑂ 340] [28 contributors]
-
+[Install: npx velox setup] [Watch the demos]
 > Build real-time dashboards without the boilerplate. Velox gives you
 > live data subscriptions, pre-built components, and one-click deploy,
 > so you ship in hours, not weeks.
+---
 
-[thin gradient divider]
-
+## Features
 | ⚡ Real-Time | 🔒 Type-Safe | 📦 Pre-Built | 🚀 One-Click |
 | Live subs     | E2E types    | 40+ components| Deploy to CF  |
+
+## Show it working
+[2-column product image grid: dashboard GIF + editor screenshot,
+ each captioned with the exact command from the ledger]
 
 ## Quick start
 [tabbed npm/yarn/pnpm install]
 [3-line getting started code]
 [expected output: the URL to open]
 
-[thin gradient divider]
+---
 
 ## Architecture
 [Mermaid diagram: Client → API → Services → DB/Cache]
@@ -1143,13 +1378,22 @@ For a TypeScript + React + PostgreSQL web app called "Velox":
 ## Health
 [Unicode progress bar scorecard]
 
-[thin gradient divider]
+## Measured results
+| Result | Measurement |
+|---|---|
+| Dashboard refresh | **120 ms** p50 measured in tests |
+| Component count | **40** exports in package.json |
+
+---
 
 ## Contributing → CONTRIBUTING.md link
+## Docs
+| File | What it covers |
+|---|---|
+| [docs/api.md](docs/api.md) | Endpoint reference |
 ## License → MIT
 
-[Capsule Render Footer Wave]
-[Built with ❤️ by Contributors]
+[Footer line with brand mark height 32 and contributor links]
 ```
 
 ---

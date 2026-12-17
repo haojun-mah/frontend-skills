@@ -1,12 +1,25 @@
-<h1 align="center">tocsmith</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/icon-on-dark.svg">
+    <img src="brand/icon.svg" width="64" height="64" alt="tocsmith icon">
+  </picture>
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,3&height=110&desc=Tables%20of%20contents%20for%20Markdown%2C%20anchored%20the%20way%20GitHub%20anchors%20them&descAlignY=46&fontColor=0d1b2a" width="100%" />
+<h1 align="center">tocsmith</h1>
 
 <div align="center">
 
+**Read the whole file, or jump. tocsmith builds the table of contents and gets the anchors right.**
+
+A zero-dependency Markdown table-of-contents generator for Node 20 and newer.
+
+No dependencies · Node 20+ · 8 tests
+
+[Quick start](#quick-start) · [What it does](#what-it-does) · [Project health](#project-health) · [License](#license)
+
 ![tests](https://img.shields.io/badge/tests-8%20passing-1b4332) ![node](https://img.shields.io/badge/node-20%20%7C%2022-0d1b2a) ![license](https://img.shields.io/badge/license-MIT-0d1b2a)
 
-**Read the whole file, or jump. tocsmith builds the table of contents and gets the anchors right.**
+<a href="#quick-start"><img src="brand/button-run.svg" width="380" height="56" alt="Run tocsmith: node bin/tocsmith.js docs/guide.md"></a>
 
 ```bash
 node bin/tocsmith.js docs/guide.md
@@ -198,8 +211,4 @@ Issues and pull requests are welcome. A behavior change without a test is a chan
 
 MIT. See [LICENSE](LICENSE).
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,3&height=110&section=footer" width="100%" />
-
-</div>
+<p align="center">Built by tocsmith contributors · <a href="LICENSE">MIT</a></p>
